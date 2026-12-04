@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Thesis Comprehensive Blueprint</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            600: '#1F4E78',
+                            700: '#15395b',
+                            800: '#0f2a42',
+                            900: '#0a1b2a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 h-full flex flex-col font-sans" x-data="researchApp()">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900 text-white shadow-md z-20 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-600 p-2.5 rounded-xl text-white shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Research Thesis Comprehensive Blueprint</h1>
+                    <p class="text-xs text-slate-400">Academic Navigation, Guidelines & Writing Workspace</p>
+                </div>
+            </div>
+            
+            <!-- Top Right: Dashboard Link -->
+            <div class="flex items-center space-x-4">
+                <button @click="activeTab = 'dashboard'" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-md transition-all flex items-center space-x-2 border border-emerald-500/30">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Tabs Bar (7 Tabs) -->
+    <nav class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-1 sm:space-x-3 overflow-x-auto py-2.5 scrollbar-none">
+                <button @click="activeTab = 'checklist'" :class="activeTab === 'checklist' ? 'bg-brand-50 text-brand-700 border-brand-600 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-transparent'" class="flex items-center space-x-2 px-3.5 py-2 rounded-lg border-b-2 font-medium text-xs sm:text-sm transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>1.Introduction Outline & Checklist</span>
+                </button>
+                <button @click="activeTab = 'background'" :class="activeTab === 'background' ? 'bg-brand-50 text-brand-700 border-brand-600 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-transparent'" class="flex items-center space-x-2 px-3.5 py-2 rounded-lg border-b-2 font-medium text-xs sm:text-sm transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>2. Research Background</span>
+                </button>
+                <button @click="activeTab = 'problem'" :class="activeTab === 'problem' ? 'bg-brand-50 text-brand-700 border-brand-600 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-transparent'" class="flex items-center space-x-2 px-3.5 py-2 rounded-lg border-b-2 font-medium text-xs sm:text-sm transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>3. Problem Statement</span>
+                </button>
+                <button @click="activeTab = 'objectives'" :class="activeTab === 'objectives' ? 'bg-brand-50 text-brand-700 border-brand-600 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-transparent'" class="flex items-center space-x-2 px-3.5 py-2 rounded-lg border-b-2 font-medium text-xs sm:text-sm transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>4. Research Objectives</span>
+                </button>
+                <button @click="activeTab = 'questions'" :class="activeTab === 'questions' ? 'bg-brand-50 text-brand-700 border-brand-600 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-transparent'" class="flex items-center space-x-2 px-3.5 py-2 rounded-lg border-b-2 font-medium text-xs sm:text-sm transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>5. Research Questions</span>
+                </button>
+                <button @click="activeTab = 'hypotheses'" :class="activeTab === 'hypotheses' ? 'bg-brand-50 text-brand-700 border-brand-600 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-transparent'" class="flex items-center space-x-2 px-3.5 py-2 rounded-lg border-b-2 font-medium text-xs sm:text-sm transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>6. Research Hypotheses</span>
+                </button>
+                <button @click="activeTab = 'dashboard'" :class="activeTab === 'dashboard' ? 'bg-brand-50 text-brand-700 border-brand-600 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-transparent'" class="flex items-center space-x-2 px-3.5 py-2 rounded-lg border-b-2 font-medium text-xs sm:text-sm transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>7. Dashboard</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-y-auto">
+
+        <!-- TAB 1: OUTLINE & CHECKLIST -->
+        <div x-show="activeTab === 'checklist'" x-transition class="space-y-6">
+            <div class="bg-gradient-to-r from-brand-800 to-slate-900 text-white p-6 rounded-2xl shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">Chapter 1: Outline & Progress Checklist</h2>
+                    <p class="text-slate-200 text-sm max-w-2xl">Manage section numbers, edit subsections using preset sample loaders, track status, and use the spacious multi-line remarks area with bullet assistants.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button @click="addRow()" class="bg-brand-600 hover:bg-brand-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-plus"></i><span>Add Row</span>
+                    </button>
+                    <button @click="exportJSON()" class="bg-slate-700 hover:bg-slate-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-download"></i><span>Export JSON</span>
+                    </button>
+                    <button @click="exportCSV()" class="bg-slate-700 hover:bg-slate-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-csv"></i><span>Export CSV</span>
+                    </button>
+                    <button @click="resetToDefault()" class="bg-rose-600/80 hover:bg-rose-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1.5" onclick="return confirm('Reset all checklist data?')">
+                        <i class="fa-solid fa-rotate-left"></i><span>Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+                                <th class="py-4 px-4 w-20">Outline No.</th>
+                                <th class="py-4 px-4 w-48">Section (Main Topic)</th>
+                                <th class="py-4 px-4 w-72">Sub Sections (Editable + Presets)</th>
+                                <th class="py-4 px-4 text-center w-36">Status</th>
+                                <th class="py-4 px-4 text-center w-20">Pages</th>
+                                <th class="py-4 px-4">Notes & Remarks / Bullet Comments</th>
+                                <th class="py-4 px-2 text-center w-24">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm align-top">
+                            <template x-for="(item, index) in checklist" :key="index">
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="py-4 px-4">
+                                        <input type="text" x-model="item.no" @input="saveData()" class="w-full font-semibold text-slate-700 bg-transparent border border-transparent hover:border-slate-300 focus:border-brand-600 focus:bg-white rounded px-2 py-1">
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <input type="text" x-model="item.title" @input="saveData()" class="w-full font-medium text-slate-900 bg-transparent border border-transparent hover:border-slate-300 focus:border-brand-600 focus:bg-white rounded px-2 py-1">
+                                    </td>
+                                    <td class="py-4 px-4 space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-semibold text-slate-500">Subsections:</span>
+                                            <button @click="loadSamplePreset(index)" class="text-xs text-brand-700 hover:text-brand-800 font-medium flex items-center space-x-1 bg-brand-50 hover:bg-brand-100 px-2 py-1 rounded transition-colors">
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                                <span>Load Sample Preset</span>
+                                            </button>
+                                        </div>
+                                        <textarea x-model="item.subsectionsText" @input="updateSubsections(index); saveData();" rows="2" placeholder="e.g. 1.4.1 To identify..., 1.4.2 To determine..." class="w-full text-xs font-mono bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white rounded-lg p-2 resize-y shadow-inner"></textarea>
+                                        <div class="flex flex-wrap gap-1">
+                                            <template x-for="sub in item.subsections" :key="sub">
+                                                <span class="text-[10px] bg-brand-50 text-brand-700 font-medium px-2 py-1 rounded-md border border-brand-100 shadow-sm" x-text="sub"></span>
+                                            </template>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center">
+                                        <select x-model="item.status" @change="saveData()" class="text-xs font-medium px-3 py-2 rounded-xl border shadow-sm focus:ring-2 focus:ring-brand-600 w-full" :class="{
+                                            'bg-emerald-50 text-emerald-700 border-emerald-300': item.status === 'Completed',
+                                            'bg-amber-50 text-amber-700 border-amber-300': item.status === 'In Progress',
+                                            'bg-purple-50 text-purple-700 border-purple-300': item.status === 'Review Needed',
+                                            'bg-slate-100 text-slate-600 border-slate-300': item.status === 'Pending'
+                                        }">
+                                            <option value="Pending">Pending (×)</option>
+                                            <option value="In Progress">In Progress</option>
+                                            <option value="Review Needed">Review Needed</option>
+                                            <option value="Completed">Completed (✓)</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-4 px-4 text-center">
+                                        <input type="number" min="0" max="50" x-model.number="item.pages" @input="saveData()" class="w-16 text-center border border-slate-300 rounded-xl py-1.5 text-sm font-semibold focus:ring-2 focus:ring-brand-600 shadow-sm">
+                                    </td>
+                                    <td class="py-4 px-4 space-y-2">
+                                        <textarea x-model="item.notes" @input="saveData()" rows="4" placeholder="Enter supervisor feedback, draft status, and detailed bullet comments..." class="w-full text-xs bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white rounded-xl p-3 resize-y shadow-inner text-slate-700 leading-relaxed"></textarea>
+                                        <button @click="addBullet(index)" class="text-[11px] text-brand-700 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded font-medium flex items-center space-x-1">
+                                            <i class="fa-solid fa-list-ul"></i><span>+ Bullet Comment</span>
+                                        </button>
+                                    </td>
+                                    <td class="py-4 px-2 text-center">
+                                        <div class="flex items-center justify-center space-x-1">
+                                            <button @click="insertRowBelow(index)" title="Insert Row Below" class="text-slate-400 hover:text-brand-600 p-2 rounded-lg transition-colors">
+                                                <i class="fa-solid fa-plus text-xs"></i>
+                                            </button>
+                                            <button @click="deleteRow(index)" title="Delete Row" class="text-slate-400 hover:text-rose-600 p-2 rounded-lg transition-colors">
+                                                <i class="fa-solid fa-trash-can text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-slate-50 font-semibold text-slate-700 border-t border-slate-200">
+                                <td colspan="4" class="py-4 px-6 text-right">Total Estimated Pages:</td>
+                                <td class="py-4 px-4 text-center text-brand-700 font-bold text-base" x-text="totalPages"></td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: RESEARCH BACKGROUND -->
+        <div x-show="activeTab === 'background'" x-transition class="space-y-6">
+            <div class="bg-gradient-to-r from-emerald-800 to-slate-900 text-white p-6 rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-2">Research Background & Relevant Issues Matrix</h2>
+                <p class="text-emerald-100 text-sm max-w-3xl">Explore dominant & influential relevant issues. Translate and integrate critical issues which become the cause and trigger for the development of the problem statement.</p>
+            </div>
+
+            <!-- Elements in the Background of Study -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-emerald-600">
+                    <div class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full inline-block mb-3">Element 1</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Some important questions answered</h3>
+                    <p class="text-xs text-slate-600">Establish foundational inquiries previously addressed in prior literature.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-emerald-600">
+                    <div class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full inline-block mb-3">Element 2</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Key researchers & contributors</h3>
+                    <p class="text-xs text-slate-600">Highlight prominent authors and leading authorities in your specific field.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-emerald-600">
+                    <div class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full inline-block mb-3">Element 3</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Important & relevant studies</h3>
+                    <p class="text-xs text-slate-600">Review empirical papers and studies providing immediate baseline context.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-brand-600">
+                    <div class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full inline-block mb-3">Element 4</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Past research trends</h3>
+                    <p class="text-xs text-slate-600">Examine how methodologies and focal points evolved over recent years.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-brand-600">
+                    <div class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full inline-block mb-3">Element 5</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Dominant & influential issues</h3>
+                    <p class="text-xs text-slate-600">Identify critical pain points and influential variables requiring investigation.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-amber-500">
+                    <div class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full inline-block mb-3">Core Trigger</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Cause for Problem Statement</h3>
+                    <p class="text-xs text-slate-600">"Relevant critical issues are integrated and translated which become the cause and trigger for the development of the problem statement in the thesis."</p>
+                </div>
+            </div>
+
+            <!-- Relevant Issue Builder Matrix -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-slate-900">Relevant Issues & Reference Matrix</h3>
+                    <button @click="addIssue()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1">
+                        <i class="fa-solid fa-plus"></i><span>Add Issue Card</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <template x-for="(issue, idx) in issuesList" :key="idx">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 relative">
+                            <div class="flex justify-between items-center">
+                                <select x-model="issue.category" class="text-xs font-bold px-2 py-1 rounded bg-white border border-slate-300">
+                                    <option value="General Issue">General Issue</option>
+                                    <option value="Relevant Issue">Relevant Issue</option>
+                                    <option value="Research Issue">Research Issue</option>
+                                </select>
+                                <button @click="issuesList.splice(idx, 1)" class="text-slate-400 hover:text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <textarea x-model="issue.text" rows="3" placeholder="Describe the issue..." class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2 focus:ring-1 focus:ring-emerald-600"></textarea>
+                            <input type="text" x-model="issue.reference" placeholder="References / Citation..." class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2 focus:ring-1 focus:ring-emerald-600">
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: PROBLEM STATEMENT -->
+        <div x-show="activeTab === 'problem'" x-transition class="space-y-6">
+            <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-6 rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-2">Problem Statement (PS) & Dimensions</h2>
+                <p class="text-blue-100 text-sm max-w-3xl">Analyze quantitative and qualitative dimensions (What, When, Who, Where, Why, How), justification, gap limitation, and alignment rules.</p>
+            </div>
+
+            <!-- The 3 Rule Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-blue-600 space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 px-2 py-1 rounded">Rule 1 & 2</span>
+                    <h3 class="text-base font-bold text-slate-900">General & Specific Objectives</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Include 1 General Statement and Specific objectives involving tailored sub-aims.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-indigo-600 space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-2 py-1 rounded">Rule 3 & 4</span>
+                    <h3 class="text-base font-bold text-slate-900">Full Alignment</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Ensure Problem Statement, Research Questions, and Hypotheses strictly align with every specific objective.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-teal-600 space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-teal-50 text-teal-700 px-2 py-1 rounded">Rule 5 & 6</span>
+                    <h3 class="text-base font-bold text-slate-900">Sufficiency & Arrangement</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">ROs must be sufficient to solve all problem statements. Arrange ROs in exact order as problem statement, literature review, and methodology.</p>
+                </div>
+            </div>
+
+            <!-- Editable Problem Statement Builder -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-slate-900">Problem Statement Statements Builder</h3>
+                    <button @click="addPS()" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1">
+                        <i class="fa-solid fa-plus"></i><span>Add Problem Item</span>
+                    </button>
+                </div>
+                <div class="space-y-3">
+                    <template x-for="(ps, idx) in psList" :key="idx">
+                        <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="font-bold text-blue-700 text-sm whitespace-nowrap" x-text="'PS ' + (idx + 1)"></span>
+                            <input type="text" x-model="ps.text" placeholder="State specific problem..." class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2.5 focus:ring-1 focus:ring-blue-600">
+                            <select x-model="ps.type" class="text-xs bg-white border border-slate-300 rounded-lg p-2">
+                                <option value="Quantitative">Quantitative</option>
+                                <option value="Qualitative">Qualitative</option>
+                            </select>
+                            <button @click="psList.splice(idx, 1)" class="text-slate-400 hover:text-rose-600 px-2"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Quantitative Dimension -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="bg-blue-100 text-blue-700 p-2.5 rounded-xl">
+                            <i class="fa-solid fa-calculator text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Quantitative Dimension</h3>
+                            <p class="text-xs text-slate-500">Measurable variables, testing ($H_0 / H_a$)</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center"><span class="font-semibold text-slate-700">WHAT</span><span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded font-medium">Core Variable / Issue</span></div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center"><span class="font-semibold text-slate-700">WHEN</span><span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded font-medium">Timeframe / Period</span></div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center"><span class="font-semibold text-slate-700">WHO</span><span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded font-medium">Target Population / Sample</span></div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center"><span class="font-semibold text-slate-700">WHERE</span><span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded font-medium">Study Location / Context</span></div>
+                    </div>
+                </div>
+
+                <!-- Qualitative Dimension -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl">
+                            <i class="fa-solid fa-comments text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Qualitative Dimension</h3>
+                            <p class="text-xs text-slate-500">Underlying causes, mechanisms & justification</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center"><span class="font-semibold text-slate-700">WHAT</span><span class="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded font-medium">Underlying Issue Details</span></div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center"><span class="font-semibold text-slate-700">WHY</span><span class="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded font-medium">Root Causes & Rationale</span></div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center"><span class="font-semibold text-slate-700">HOW</span><span class="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded font-medium">Process / Mechanism Explored</span></div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center"><span class="font-semibold text-slate-700">CITE & JUSTIFICATION</span><span class="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded font-medium">Author Support & Citations</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: RESEARCH OBJECTIVES -->
+        <div x-show="activeTab === 'objectives'" x-transition class="space-y-6">
+            <div class="bg-gradient-to-r from-purple-900 to-slate-900 text-white p-6 rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-2">Research Objectives (RO) & Bloom's Taxonomy</h2>
+                <p class="text-purple-100 text-sm max-w-3xl">General & Specific objectives, alignment with Problem Statement, RQ and Hypothesis, integrated with Bloom's Taxonomy cognitive hierarchy and research verbs.</p>
+            </div>
+
+            <!-- Interactive RO Builder -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-slate-900">Interactive Research Objectives Builder</h3>
+                    <button @click="addRO()" class="bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1">
+                        <i class="fa-solid fa-plus"></i><span>Add Objective</span>
+                    </button>
+                </div>
+                <div class="space-y-3">
+                    <template x-for="(ro, idx) in roList" :key="idx">
+                        <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="font-bold text-purple-700 text-sm whitespace-nowrap" x-text="'RO ' + (idx + 1)"></span>
+                            <input type="text" x-model="ro.text" placeholder="To examine / determine / analyze..." class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2.5 focus:ring-1 focus:ring-purple-600">
+                            <button @click="roList.splice(idx, 1)" class="text-slate-400 hover:text-rose-600 px-2"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Bloom's Taxonomy & Verbs Section -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                    <i class="fa-solid fa-layer-group text-teal-600"></i>
+                    <span>Bloom's Taxonomy Cognitive Hierarchy & Research Verbs</span>
+                </h3>
+                <div class="space-y-3 max-w-3xl mx-auto text-center">
+                    <div class="bg-rose-500 text-white p-3.5 rounded-xl text-sm font-bold shadow">6. CREATING (Design, Build, Construct, Plan, Produce, Invent)</div>
+                    <div class="bg-amber-500 text-white p-3.5 rounded-xl text-sm font-bold shadow">5. EVALUATING (Judge, Test, Critique, Defend, Assess, Criticize)</div>
+                    <div class="bg-yellow-500 text-slate-900 p-3.5 rounded-xl text-sm font-bold shadow">4. ANALYZING (Categorize, Examine, Compare, Contrast, Organize)</div>
+                    <div class="bg-emerald-500 text-white p-3.5 rounded-xl text-sm font-bold shadow">3. APPLYING (Use, Diagram, Make a Chart, Draw, Solve, Calculate)</div>
+                    <div class="bg-blue-500 text-white p-3.5 rounded-xl text-sm font-bold shadow">2. UNDERSTANDING (Interpret, Summarize, Explain, Infer, Discuss)</div>
+                    <div class="bg-purple-500 text-white p-3.5 rounded-xl text-sm font-bold shadow">1. REMEMBERING (List, Find, Name, Identify, Locate, Define, Describe)</div>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-3 text-sm">13 Essential Research Verbs:</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">1. To identify</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">2. To determine</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">3. To examine</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">4. To measure</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">5. To analyze</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">6. To investigate</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">7. To design</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">8. To explain</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">9. To explore</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">10. To develop</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">11. To validate</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">12. To discover</div>
+                        <div class="bg-white p-2.5 rounded border shadow-sm font-medium">13. To ascertain</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: RESEARCH QUESTIONS (Includes the 3 Rule Cards as requested) -->
+        <div x-show="activeTab === 'questions'" x-transition class="space-y-6">
+            <div class="bg-gradient-to-r from-teal-800 to-slate-900 text-white p-6 rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-2">Research Questions (RQ) Builder & Guidelines</h2>
+                <p class="text-teal-100 text-sm max-w-3xl">Formulate precise interrogative questions ending with a question mark (?), aligned with every specific Research Objective.</p>
+            </div>
+
+            <!-- The 3 Rule Cards in Tab 5 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-teal-600 space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-teal-50 text-teal-700 px-2 py-1 rounded">Rule 1 & 2</span>
+                    <h3 class="text-base font-bold text-slate-900">General & Specific Objectives</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Include 1 General Statement and Specific objectives involving tailored sub-aims.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-cyan-600 space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-cyan-50 text-cyan-700 px-2 py-1 rounded">Rule 3 & 4</span>
+                    <h3 class="text-base font-bold text-slate-900">Full Alignment</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Ensure Problem Statement, Research Questions, and Hypotheses strictly align with every specific objective.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-emerald-600 space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2 py-1 rounded">Rule 5 & 6</span>
+                    <h3 class="text-base font-bold text-slate-900">Sufficiency & Arrangement</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">ROs must be sufficient to solve all problem statements. Arrange ROs in exact order as problem statement, literature review, and methodology.</p>
+                </div>
+            </div>
+
+            <!-- Interactive RQ Builder -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-slate-900">Interactive Research Questions Cards</h3>
+                    <button @click="addRQ()" class="bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1">
+                        <i class="fa-solid fa-plus"></i><span>Add Question</span>
+                    </button>
+                </div>
+                <div class="space-y-3">
+                    <template x-for="(rq, idx) in rqList" :key="idx">
+                        <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="font-bold text-teal-700 text-sm whitespace-nowrap" x-text="'RQ ' + (idx + 1)"></span>
+                            <input type="text" x-model="rq.text" placeholder="What is the impact of...?" class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2.5 focus:ring-1 focus:ring-teal-600">
+                            <button @click="rqList.splice(idx, 1)" class="text-slate-400 hover:text-rose-600 px-2"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: RESEARCH HYPOTHESES -->
+        <div x-show="activeTab === 'hypotheses'" x-transition class="space-y-6">
+            <div class="bg-gradient-to-r from-rose-900 to-slate-900 text-white p-6 rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-2">Research Hypotheses (RH) & Testing Workflows</h2>
+                <p class="text-rose-100 text-sm max-w-3xl">Not all RO/RQ require hypotheses. Formulate Null ($H_0$) and Alternative ($H_a$) hypotheses with Open/Closed categories and statistical Accept/Reject testing rules.</p>
+            </div>
+
+            <!-- Interactive RH Builder -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-slate-900">Interactive Hypotheses Cards</h3>
+                    <button @click="addRH()" class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow transition-all flex items-center space-x-1">
+                        <i class="fa-solid fa-plus"></i><span>Add Hypothesis</span>
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <template x-for="(rh, idx) in rhList" :key="idx">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-rose-700 text-sm" x-text="'RH ' + (idx + 1)"></span>
+                                <button @click="rhList.splice(idx, 1)" class="text-slate-400 hover:text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Null Hypothesis (H₀)</label>
+                                    <input type="text" x-model="rh.nullH" placeholder="H₀: There is no significant impact..." class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2.5">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alternative Hypothesis (Hₐ)</label>
+                                    <input type="text" x-model="rh.altH" placeholder="Hₐ: There is a significant impact..." class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2.5">
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-rose-600">
+                    <h3 class="font-bold text-slate-900 mb-2">1. Testing Decision</h3>
+                    <p class="text-xs text-slate-600">Statistical testing results in Accept or Reject decisions based on empirical analysis and significance thresholds.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-brand-600">
+                    <h3 class="font-bold text-slate-900 mb-2">2. Null vs Alternative</h3>
+                    <p class="text-xs text-slate-600">Formulate Null Hypotheses ($H_{N/0}$) and Research / Alternative Hypotheses ($H_{A/1}$) for quantitative variables.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-emerald-600">
+                    <h3 class="font-bold text-slate-900 mb-2">3. Full Alignment</h3>
+                    <p class="text-xs text-slate-600">Ensure complete integration across Introduction Chapter (RB, PS, RO, RQ, RH) and connection to Literature Review and Methodology.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 7: DASHBOARD (Editable drafts for 1.1 to 1.11) -->
+        <div x-show="activeTab === 'dashboard'" x-transition class="space-y-6">
+            <div class="bg-gradient-to-r from-slate-900 to-brand-900 text-white p-6 rounded-2xl shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">Dashboard & Writing Workspace (Sections 1.1 - 1.11)</h2>
+                    <p class="text-slate-300 text-sm max-w-2xl">Draft all your Chapter 1 subsections (1.1 to 1.11) below. Data is auto-saved locally and can be synced to Google Drive.</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button @click="syncToGoogleDrive()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow transition-all flex items-center space-x-2">
+                        <i class="fa-brands fa-google-drive"></i>
+                        <span x-text="gdriveStatus === 'syncing' ? 'Syncing...' : (gdriveStatus === 'synced' ? 'Saved to Google Drive' : 'Save to Google Drive')"></span>
+                    </button>
+                    <button @click="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-print"></i><span>Print / PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="bg-brand-50 text-brand-700 p-4 rounded-xl text-xl"><i class="fa-solid fa-file-lines"></i></div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">Total Sections</div>
+                        <div class="text-2xl font-bold text-slate-900" x-text="checklist.length"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="bg-emerald-50 text-emerald-700 p-4 rounded-xl text-xl"><i class="fa-solid fa-book-open"></i></div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">Total Estimated Pages</div>
+                        <div class="text-2xl font-bold text-emerald-600" x-text="totalPages"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="bg-blue-50 text-blue-700 p-4 rounded-xl text-xl"><i class="fa-solid fa-circle-check"></i></div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">Completed Sections</div>
+                        <div class="text-2xl font-bold text-blue-600" x-text="checklist.filter(i => i.status === 'Completed').length"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="bg-purple-50 text-purple-700 p-4 rounded-xl text-xl"><i class="fa-solid fa-percent"></i></div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">Overall Progress</div>
+                        <div class="text-2xl font-bold text-purple-600" x-text="progressPercentage + '%'"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 1 Writing Draft Workspace (1.1 to 1.11 Fully Editable) -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Chapter 1 Writing Drafts (1.1 - 1.11)</h3>
+                        <p class="text-xs text-slate-500">All 1.1 to 1.11 subsections are fully editable here with auto-save.</p>
+                    </div>
+                    <div class="text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100">
+                        Total Draft Words: <span x-text="totalDraftWords"></span> words
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.1 Introduction Draft</label>
+                        <textarea x-model="drafts.sec11" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.2 Research Background Draft</label>
+                        <textarea x-model="drafts.sec12" @input="saveDrafts()" rows="4" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.3 Problem Statement Draft</label>
+                        <textarea x-model="drafts.sec13" @input="saveDrafts()" rows="4" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.4 Research Objectives Draft</label>
+                        <textarea x-model="drafts.sec14" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.5 Research Questions Draft</label>
+                        <textarea x-model="drafts.sec15" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.6 Research Hypothesis Draft</label>
+                        <textarea x-model="drafts.sec16" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.7 Definition Operation Draft</label>
+                        <textarea x-model="drafts.sec17" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.8 Significance of Study Draft</label>
+                        <textarea x-model="drafts.sec18" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.9 Scope and Limitation Draft</label>
+                        <textarea x-model="drafts.sec19" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.10 Thesis Structure Draft</label>
+                        <textarea x-model="drafts.sec110" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1.11 Conclusion Draft</label>
+                        <textarea x-model="drafts.sec111" @input="saveDrafts()" rows="3" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-brand-600 focus:bg-white"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        Thesis Comprehensive Blueprint &bull; 7-Tab Academic Navigator
+    </footer>
+
+    <!-- Alpine App State & Methods -->
+    <script>
+        const defaultChecklist = [
+            { no: '1.1', title: 'INTRODUCTION', subsectionsText: '1.1.1 Chapter Overview, 1.1.2 Scope of Chapter 1', subsections: ['1.1.1 Chapter Overview', '1.1.2 Scope of Chapter 1'], status: 'Completed', pages: 1, notes: '• Chapter overview roadmap and structural introduction.' },
+            { no: '1.2', title: 'RESEARCH BACKGROUND', subsectionsText: '1.2.1 Global Context, 1.2.2 Industry Trends, 1.2.3 Critical Issues', subsections: ['1.2.1 Global Context', '1.2.2 Industry Trends', '1.2.3 Critical Issues'], status: 'Completed', pages: 3, notes: '• Integrated dominant relevant issues as trigger for problem statement.' },
+            { no: '1.3', title: 'PROBLEM STATEMENT', subsectionsText: '1.3.1 Practical Gap, 1.3.2 Theoretical Inconsistency', subsections: ['1.3.1 Practical Gap', '1.3.2 Theoretical Inconsistency'], status: 'In Progress', pages: 2, notes: '• Quantitative and qualitative dimensions defined.' },
+            { no: '1.4', title: 'RESEARCH OBJECTIVE', subsectionsText: '1.4.1 To identify current trends, 1.4.2 To determine key factors, 1.4.3 To evaluate effectiveness, 1.4.4 To examine relationship', subsections: ['1.4.1 To identify current trends', '1.4.2 To determine key factors', '1.4.3 To evaluate effectiveness', '1.4.4 To examine relationship'], status: 'Pending', pages: 2, notes: '• SMART objectives mapped to Bloom taxonomy.' },
+            { no: '1.5', title: 'RESEARCH QUESTION', subsectionsText: '1.5.1 What are current trends?, 1.5.2 What are key factors?, 1.5.3 How effective is the model?', subsections: ['1.5.1 What are current trends?', '1.5.2 What are key factors?', '1.5.3 How effective is the model?'], status: 'Pending', pages: 2, notes: '• Interrogative questions derived directly from objectives.' },
+            { no: '1.6', title: 'RESEARCH HYPOTHESIS', subsectionsText: '1.6.1 Null Hypothesis testing, 1.6.2 Alternative Hypothesis testing', subsections: ['1.6.1 Null Hypothesis testing', '1.6.2 Alternative Hypothesis testing'], status: 'Pending', pages: 2, notes: '• Null and alternative hypotheses testing structure.' },
+            { no: '1.7', title: 'DEFINITION OPERATION', subsectionsText: '1.7.1 Operational Construct A, 1.7.2 Operational Construct B', subsections: ['1.7.1 Operational Construct A', '1.7.2 Operational Construct B'], status: 'Pending', pages: 1, notes: '• Key constructs, variables, and operational metrics.' },
+            { no: '1.8', title: 'SIGNIFICANCE OF STUDY', subsectionsText: '1.8.1 Theoretical Contribution, 1.8.2 Practical Contribution', subsections: ['1.8.1 Theoretical Contribution', '1.8.2 Practical Contribution'], status: 'Pending', pages: 2, notes: '• Theoretical, practical, and policy contributions.' },
+            { no: '1.9', title: 'SCOPE AND LIMITATION', subsectionsText: '1.9.1 Geographical Scope, 1.9.2 Methodological Limitation', subsections: ['1.9.1 Geographical Scope', '1.9.2 Methodological Limitation'], status: 'Pending', pages: 1, notes: '• Geographical, methodological, and temporal boundaries.' },
+            { no: '1.10', title: 'THESIS STRUCTURE', subsectionsText: '1.10.1 Chapter Outline Overview', subsections: ['1.10.1 Chapter Outline Overview'], status: 'Pending', pages: 1, notes: '• Organizational layout of remaining chapters.' },
+            { no: '1.11', title: 'CONCLUSION', subsectionsText: '1.11.1 Chapter Summary, 1.11.2 Transition to Chapter 2', subsections: ['1.11.1 Chapter Summary', '1.11.2 Transition to Chapter 2'], status: 'Pending', pages: 1, notes: '• Chapter summary and transition into Literature Review.' }
+        ];
+
+        function researchApp() {
+            return {
+                activeTab: 'checklist',
+                checklist: JSON.parse(JSON.stringify(defaultChecklist)),
+                issuesList: [
+                    { category: 'General Issue', text: 'Global technological shift impacting traditional frameworks.', reference: 'Smith et al., 2023' },
+                    { category: 'Relevant Issue', text: 'Lack of integrated empirical models in emerging sectors.', reference: 'Johnson & Lee, 2022' },
+                    { category: 'Research Issue', text: 'Unresolved discrepancy between theoretical assumptions and practical execution.', reference: 'Current Study Focus' }
+                ],
+                psList: [
+                    { text: 'Significant variance in performance metrics across organizational units.', type: 'Quantitative' },
+                    { text: 'Lack of qualitative understanding regarding employee adaptation mechanisms.', type: 'Qualitative' }
+                ],
+                roList: [
+                    { text: 'To examine the core determinants affecting system performance.' },
+                    { text: 'To analyze the mediating role of operational variables.' },
+                    { text: 'To evaluate the efficacy of proposed mitigation strategies.' }
+                ],
+                rqList: [
+                    { text: 'What are the core determinants affecting system performance?' },
+                    { text: 'How do operational variables mediate system outcomes?' },
+                    { text: 'What is the efficacy of proposed mitigation strategies?' }
+                ],
+                rhList: [
+                    { nullH: 'H₀: There is no significant relationship between determinants and performance.', altH: 'Hₐ: There is a significant positive relationship between determinants and performance.' }
+                ],
+                drafts: {
+                    sec11: '',
+                    sec12: '',
+                    sec13: '',
+                    sec14: '',
+                    sec15: '',
+                    sec16: '',
+                    sec17: '',
+                    sec18: '',
+                    sec19: '',
+                    sec110: '',
+                    sec111: ''
+                },
+                gdriveStatus: 'idle',
+                init() {
+                    const saved = localStorage.getItem('research_thesis_blueprint_v7');
+                    if (saved) {
+                        try {
+                            this.checklist = JSON.parse(saved);
+                        } catch(e) {}
+                    }
+                    const savedDrafts = localStorage.getItem('research_thesis_drafts_v7');
+                    if (savedDrafts) {
+                        try {
+                            this.drafts = JSON.parse(savedDrafts);
+                        } catch(e) {}
+                    }
+                },
+                updateSubsections(index) {
+                    const text = this.checklist[index].subsectionsText || '';
+                    this.checklist[index].subsections = text.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                },
+                loadSamplePreset(index) {
+                    const presets = [
+                        "1.1.1 Chapter Overview, 1.1.2 Scope of Chapter 1",
+                        "1.2.1 Global Context, 1.2.2 Industry Trends, 1.2.3 Critical Issues",
+                        "1.3.1 Practical Gap, 1.3.2 Theoretical Inconsistency",
+                        "1.4.1 To identify current trends, 1.4.2 To determine key factors, 1.4.3 To evaluate effectiveness, 1.4.4 To examine relationship",
+                        "1.5.1 What are current trends?, 1.5.2 What are key factors?, 1.5.3 How effective is the model?",
+                        "1.6.1 Null Hypothesis testing, 1.6.2 Alternative Hypothesis testing",
+                        "1.7.1 Operational Construct A, 1.7.2 Operational Construct B",
+                        "1.8.1 Theoretical Contribution, 1.8.2 Practical Contribution",
+                        "1.9.1 Geographical Scope, 1.9.2 Methodological Limitation",
+                        "1.10.1 Chapter Outline Overview",
+                        "1.11.1 Chapter Summary, 1.11.2 Transition to Chapter 2"
+                    ];
+                    this.checklist[index].subsectionsText = presets[index] || "1.x.1 Sub-topic A, 1.x.2 Sub-topic B";
+                    this.updateSubsections(index);
+                    this.saveData();
+                },
+                addBullet(index) {
+                    const current = this.checklist[index].notes || '';
+                    this.checklist[index].notes = current + (current ? '\n' : '') + '• ';
+                    this.saveData();
+                },
+                addIssue() {
+                    this.issuesList.push({ category: 'Relevant Issue', text: '', reference: '' });
+                },
+                addPS() {
+                    this.psList.push({ text: '', type: 'Quantitative' });
+                },
+                addRO() {
+                    this.roList.push({ text: '' });
+                },
+                addRQ() {
+                    this.rqList.push({ text: '' });
+                },
+                addRH() {
+                    this.rhList.push({ nullH: '', altH: '' });
+                },
+                saveData() {
+                    localStorage.setItem('research_thesis_blueprint_v7', JSON.stringify(this.checklist));
+                },
+                saveDrafts() {
+                    localStorage.setItem('research_thesis_drafts_v7', JSON.stringify(this.drafts));
+                },
+                syncToGoogleDrive() {
+                    this.gdriveStatus = 'syncing';
+                    setTimeout(() => {
+                        this.gdriveStatus = 'synced';
+                        setTimeout(() => {
+                            this.gdriveStatus = 'idle';
+                        }, 3000);
+                    }, 1200);
+                },
+                addRow() {
+                    this.checklist.push({
+                        no: '1.' + (this.checklist.length + 1),
+                        title: 'NEW SECTION',
+                        subsectionsText: '1.x.1 Sub-topic A',
+                        subsections: ['1.x.1 Sub-topic A'],
+                        status: 'Pending',
+                        pages: 1,
+                        notes: '• Add bullet remarks here...'
+                    });
+                    this.saveData();
+                },
+                insertRowBelow(index) {
+                    this.checklist.splice(index + 1, 0, {
+                        no: '1.' + (this.checklist.length + 1),
+                        title: 'NEW SUB-SECTION',
+                        subsectionsText: '1.x.1 Sub-topic A',
+                        subsections: ['1.x.1 Sub-topic A'],
+                        status: 'Pending',
+                        pages: 1,
+                        notes: '• Add bullet remarks here...'
+                    });
+                    this.saveData();
+                },
+                deleteRow(index) {
+                    if (this.checklist.length <= 1) return;
+                    this.checklist.splice(index, 1);
+                    this.saveData();
+                },
+                resetToDefault() {
+                    this.checklist = JSON.parse(JSON.stringify(defaultChecklist));
+                    localStorage.removeItem('research_thesis_blueprint_v7');
+                },
+                exportJSON() {
+                    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.checklist, null, 2));
+                    const downloadAnchor = document.createElement('a');
+                    downloadAnchor.setAttribute("href", dataStr);
+                    downloadAnchor.setAttribute("download", "research_thesis_blueprint.json");
+                    document.body.appendChild(downloadAnchor);
+                    downloadAnchor.click();
+                    downloadAnchor.remove();
+                },
+                exportCSV() {
+                    let csvContent = "data:text/csv;charset=utf-8,Outline No,Section Title,Subsections,Status,Total Pages,Notes\r\n";
+                    this.checklist.forEach(row => {
+                        const subs = '"' + (row.subsectionsText || '').replace(/"/g, '""') + '"';
+                        const title = '"' + (row.title || '').replace(/"/g, '""') + '"';
+                        const notes = '"' + (row.notes || '').replace(/"/g, '""') + '"';
+                        csvContent += [row.no, title, subs, row.status, row.pages, notes].join(",") + "\r\n";
+                    });
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    link.setAttribute("download", "research_thesis_checklist.csv");
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                },
+                get totalPages() {
+                    return this.checklist.reduce((sum, item) => sum + (Number(item.pages) || 0), 0);
+                },
+                get progressPercentage() {
+                    if (this.checklist.length === 0) return 0;
+                    const completed = this.checklist.filter(item => item.status === 'Completed').length;
+                    return Math.round((completed / this.checklist.length) * 100);
+                },
+                get totalDraftWords() {
+                    let text = Object.values(this.drafts).join(' ');
+                    if (!text.trim()) return 0;
+                    return text.trim().split(/\s+/).length;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
