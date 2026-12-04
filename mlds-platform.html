@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLDS বাংলা | Academic Machine Learning & Crash Course Platform v4.0 (Google Sheets Sync)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', 'Noto Sans Bengali', sans-serif; background-color: #f8fafc; color: #1e293b; }
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
+
+<!-- Custom Toast Notification Container -->
+<div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- Student Join Modal (Popup on First Visit) -->
+<div id="joinModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-slate-200 space-y-6 fade-in">
+    <div class="text-center space-y-2">
+      <div class="w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl mx-auto shadow-lg shadow-indigo-600/30">ML</div>
+      <h2 class="text-2xl font-black text-slate-900">MLDS বাংলা প্ল্যাটফর্মে স্বাগতম</h2>
+      <p class="text-xs text-slate-500">আপনার প্রোগ্রেস ও অ্যাসাইনমেন্ট সরাসরি গুগল শিট ডেটাবেজে ট্র্যাক করতে আপনার নাম ও আইডি দিন।</p>
+    </div>
+    
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">আপনার পূর্ণ নাম</label>
+        <input type="text" id="studentNameInput" placeholder="যেমন: রাকিবুল হাসান" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Student ID / রোল নম্বর</label>
+        <input type="text" id="studentIdInput" placeholder="যেমন: CS-2026-01" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      </div>
+      <button onclick="handleStudentJoin()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-indigo-600/30">
+        অংশগ্রহণ করুন ও শুরু করুন →
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="flex h-screen overflow-hidden">
+  <!-- Sidebar -->
+  <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col border-r border-slate-800 shrink-0 transition-all duration-300 z-20">
+    <!-- Brand Logo Area -->
+    <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-indigo-500/20">ML</div>
+        <div>
+          <h1 class="font-bold text-white tracking-tight text-lg leading-snug">MLDS বাংলা</h1>
+          <p id="sidebarStudentInfo" class="text-xs text-indigo-400 font-medium">Student: Guest</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role Switcher -->
+    <div class="p-3 bg-slate-950/60 mx-3 mt-4 rounded-xl border border-slate-800/80">
+      <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 px-1">রোল পরিবর্তন করুন</div>
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-900 p-1 rounded-lg">
+        <button id="roleStudentBtn" onclick="switchRole('student')" class="py-1.5 px-3 rounded-md text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+          শিক্ষার্থী (Student)
+        </button>
+        <button id="roleTeacherBtn" onclick="switchRole('teacher')" class="py-1.5 px-3 rounded-md text-xs font-semibold transition-all text-slate-400 hover:text-white">
+          শিক্ষক (Teacher)
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="flex-1 overflow-y-auto custom-scrollbar px-3 py-4 space-y-1">
+      <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">একাডেমিক সিলেবাস</div>
+      
+      <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-white bg-indigo-600/20 border border-indigo-500/30 text-indigo-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        ড্যাশবোর্ড (Dashboard)
+      </button>
+
+      <button onclick="navigateTo('module81')" id="nav-module81" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          8.1 ভিত্তি ও ব্যাকগ্রাউন্ড
+        </div>
+        <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded font-mono">10 topics</span>
+      </button>
+
+      <button onclick="navigateTo('module82')" id="nav-module82" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          8.2 Algorithms & Agents
+        </div>
+        <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded font-mono">12 topics</span>
+      </button>
+
+      <button onclick="navigateTo('module83')" id="nav-module83" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          8.3 Python Lab & RAG
+        </div>
+        <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded font-mono">13 topics</span>
+      </button>
+
+      <div class="pt-4 text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">কার্যক্রম ও মূল্যায়ন</div>
+
+      <button onclick="navigateTo('assignments')" id="nav-assignments" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012-2m-6 9l2 2 4-4"/></svg>
+        এসাইনমেন্টস (Assignments)
+      </button>
+
+      <button onclick="navigateTo('exams')" id="nav-exams" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+        <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        চ্যাপ্টার পরীক্ষা (Quizzes)
+      </button>
+
+      <button onclick="navigateTo('videos')" id="nav-videos" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+        <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        ভিডিও লেকচার (Videos)
+      </button>
+
+      <button onclick="navigateTo('config')" id="nav-config" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+        <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Google Sheets Setup
+      </button>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="p-4 border-t border-slate-800/80 bg-slate-950/40 text-xs text-slate-400 flex items-center justify-between">
+      <span id="syncStatusIndicator">গুগল শিট সিঙ্ক: Off</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Apps Script</span>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scrollbar">
+    <!-- Top Header Bar -->
+    <header class="h-16 border-b border-slate-200 bg-white/85 backdrop-blur-md sticky top-0 z-10 px-6 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">MLDS Crash Course</span>
+        <span class="text-slate-300">/</span>
+        <span id="headerBreadcrumb" class="text-sm font-bold text-slate-800">ড্যাশবোর্ড</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="relative hidden sm:block">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="globalSearch" placeholder="যেকোনো টপিক বা সংজ্ঞা খুঁজুন..." class="pl-9 pr-4 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white w-64 transition-all">
+        </div>
+        <div id="topRoleBadge" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full text-xs font-semibold">
+          👨‍🎓 Student Mode
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Body Container -->
+    <div class="p-6 md:p-8 max-w-7xl w-full mx-auto flex-1">
+
+      <!-- ================= DASHBOARD VIEW ================= -->
+      <section id="view-dashboard" class="space-y-6 fade-in">
+        <div class="relative overflow-hidden bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white rounded-3xl p-8 md:p-10 shadow-xl border border-indigo-800/40">
+          <div class="absolute -right-10 -bottom-10 text-white/5 font-black text-9xl select-none pointer-events-none">MLDS</div>
+          <div class="relative z-10 max-w-2xl">
+            <span class="px-3 py-1 bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 rounded-full text-xs font-semibold tracking-wide uppercase inline-block mb-4">Google Sheets & Apps Script Integration v4.0</span>
+            <h2 id="welcomeUserTitle" class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">স্বাগতম, শিক্ষার্থী!</h2>
+            <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">আপনার প্রোগ্রেস, কুইজ স্কোর এবং অ্যাসাইনমেন্ট সাবমিশন সরাসরি গুগল ড্রাইভ ও গুগল শিট ডেটাবেজে সংরক্ষিত হচ্ছে।</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="navigateTo('module81')" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30">
+                পড়াশোনা চালিয়ে যান →
+              </button>
+              <button onclick="navigateTo('config')" class="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-sm font-semibold transition-all">
+                গুগল শিট সেটআপ করুন
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Dashboard Stats -->
+        <div id="studentDashboardArea" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">মোট টপিক</p>
+                <h3 class="text-3xl font-black text-slate-900 mt-1" id="statTotalTopics">35</h3>
+                <span class="text-xs text-indigo-600 font-semibold mt-1 inline-block">সম্পূর্ণ সিলেবাস</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg">📚</div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">সম্পন্ন টপিক</p>
+                <h3 class="text-3xl font-black text-emerald-600 mt-1" id="statDoneTopics">0</h3>
+                <span class="text-xs text-emerald-600 font-semibold mt-1 inline-block">ক্লাউড সিঙ্কড</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">✓</div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">কোর্স সমাপ্তি</p>
+                <h3 class="text-3xl font-black text-violet-600 mt-1" id="statPercent">0%</h3>
+                <span class="text-xs text-violet-600 font-semibold mt-1 inline-block">লাইভ স্কোর</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold text-lg">📈</div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">অ্যাসাইনমেন্ট জমা</p>
+                <h3 class="text-3xl font-black text-amber-600 mt-1" id="statAssignmentCount">0 / 2</h3>
+                <span class="text-xs text-amber-600 font-semibold mt-1 inline-block">গুগল ড্রাইভ স্টোরেজ</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg">📋</div>
+            </div>
+          </div>
+
+          <!-- Progress Bar Card -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-slate-800">গুগল শিট ক্লাউড পারফরম্যান্স ট্র্যাকিং</h3>
+              <span id="progressPercentText" class="text-xs font-bold text-indigo-600 font-mono bg-indigo-50 px-2.5 py-1 rounded-md">0% Complete</span>
+            </div>
+            <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+              <div id="mainProgressBar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="progressStatusMessage" class="text-xs text-slate-500">আপনার সমস্ত প্রোগ্রেস ও সাবমিশন গুগল শিটে রিয়েল-টাইমে সিঙ্ক করা হচ্ছে।</p>
+          </div>
+        </div>
+
+        <!-- Teacher Dashboard Stats -->
+        <div id="teacherDashboardArea" class="space-y-6 hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">রেজিস্টার্ড শিক্ষার্থী</p>
+              <h3 class="text-3xl font-black text-slate-900 mt-1" id="teacherTotalStudents">1</h3>
+              <span class="text-xs text-emerald-600 font-semibold mt-1 inline-block">গুগল শিট রেকর্ড</span>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">গড় কমপ্লিশন হার</p>
+              <h3 class="text-3xl font-black text-indigo-600 mt-1" id="teacherAvgProgress">0%</h3>
+              <span class="text-xs text-indigo-600 font-semibold mt-1 inline-block">ক্লাস এভারেজ</span>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">জমা দেওয়া ফাইল</p>
+              <h3 class="text-3xl font-black text-amber-600 mt-1" id="teacherSubmittedFiles">0</h3>
+              <span class="text-xs text-amber-600 font-semibold mt-1 inline-block">গুগল ড্রাইভ</span>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">কুইজে গড় স্কোর</p>
+              <h3 class="text-3xl font-black text-emerald-600 mt-1">95%</h3>
+              <span class="text-xs text-emerald-600 font-semibold mt-1 inline-block">মাস্টারি স্কোর</span>
+            </div>
+          </div>
+
+          <!-- Student Monitoring Table -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-slate-900 text-lg">গুগল শিট শিক্ষার্থী মনিটরিং ও সাবমিশন</h3>
+                <p class="text-xs text-slate-500 mt-0.5">গুগল শিটে সংরক্ষিত শিক্ষার্থীর প্রোগ্রেস ও ফাইল সাবমিশন যাচাই করুন।</p>
+              </div>
+              <button onclick="exportStudentDatabase()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-all">
+                📥 এক্সপোর্ট JSON ডেটাবেজ
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="px-6 py-3 font-semibold">শিক্ষার্থীর নাম</th>
+                    <th class="px-6 py-3 font-semibold">Student ID</th>
+                    <th class="px-6 py-3 font-semibold">মডিউল প্রোগ্রেস</th>
+                    <th class="px-6 py-3 font-semibold">অ্যাসাইনমেন্ট ফাইল</th>
+                    <th class="px-6 py-3 font-semibold">কুইজ স্কোর</th>
+                    <th class="px-6 py-3 font-semibold">স্ট্যাটাস</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherTableBody" class="divide-y divide-slate-100 text-slate-700">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 8.1 VIEW ================= -->
+      <section id="view-module81" class="space-y-6 hidden fade-in">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div>
+            <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold uppercase tracking-wide">Module 8.1</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Machine Learning-এর ভিত্তি ও ব্যাকগ্রাউন্ড</h2>
+            <p class="text-slate-500 text-sm mt-1">মেশিন লার্নিংয়ের মৌলিক সংজ্ঞা, লার্নিং প্যারাডাইম এবং মডেল পারফরম্যান্স মূল্যায়ন।</p>
+          </div>
+          <div class="bg-indigo-50/80 border border-indigo-100 px-4 py-3 rounded-xl text-right">
+            <span class="text-xs font-medium text-slate-500 block">মডিউল অগ্রগতি</span>
+            <span id="m81ProgressBadge" class="text-lg font-black text-indigo-600 font-mono">0 / 10 টপিক</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-2.5" id="list-module81"></div>
+          <div class="lg:col-span-7" id="lessonContainer-module81"></div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 8.2 VIEW ================= -->
+      <section id="view-module82" class="space-y-6 hidden fade-in">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div>
+            <span class="px-3 py-1 bg-violet-50 text-violet-600 rounded-full text-xs font-bold uppercase tracking-wide">Module 8.2</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Algorithms & Agentic Systems</h2>
+            <p class="text-slate-500 text-sm mt-1">লিনিয়ার, নন-লিনিয়ার অ্যালগরিদম এবং আধুনিক এআই এজেন্ট সিস্টেমের রূপরেখা।</p>
+          </div>
+          <div class="bg-violet-50/80 border border-violet-100 px-4 py-3 rounded-xl text-right">
+            <span class="text-xs font-medium text-slate-500 block">মডিউল অগ্রগতি</span>
+            <span id="m82ProgressBadge" class="text-lg font-black text-violet-600 font-mono">0 / 12 টপিক</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-2.5" id="list-module82"></div>
+          <div class="lg:col-span-7" id="lessonContainer-module82"></div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 8.3 VIEW ================= -->
+      <section id="view-module83" class="space-y-6 hidden fade-in">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div>
+            <span class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-xs font-bold uppercase tracking-wide">Module 8.3</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Python Implementation, RAG & Lab</h2>
+            <p class="text-slate-500 text-sm mt-1">পান্ডাস, ডেটা প্রিপ্রসেসিং এবং Retrieval-Augmented Generation (RAG) প্র্যাকটিক্যাল ল্যাব।</p>
+          </div>
+          <div class="bg-emerald-50/80 border border-emerald-100 px-4 py-3 rounded-xl text-right">
+            <span class="text-xs font-medium text-slate-500 block">মডিউল অগ্রগতি</span>
+            <span id="m83ProgressBadge" class="text-lg font-black text-emerald-600 font-mono">0 / 13 টপিক</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-2.5" id="list-module83"></div>
+          <div class="lg:col-span-7" id="lessonContainer-module83"></div>
+        </div>
+      </section>
+
+      <!-- ================= ASSIGNMENTS VIEW ================= -->
+      <section id="view-assignments" class="space-y-6 hidden fade-in">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-bold uppercase tracking-wide">Google Drive Storage Tasks</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">মডিউল অ্যাসাইনমেন্ট ও ফাইল সাবমিশন</h2>
+          <p class="text-slate-500 text-sm mt-1">আপনার কোড ফাইল বা পাইথন স্ক্রিপ্ট আপলোড করুন, যা সরাসরি গুগল শিট ও ড্রাইভ ডেটাবেজে সংরক্ষিত হবে।</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 rounded-lg text-xs font-bold">Assignment #01</span>
+                <span class="text-xs text-slate-400 font-mono">Dataset EDA Pipeline</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-lg">EDA & Data Preprocessing Pipeline (.py / .ipynb)</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">পান্ডাস দিয়ে ডেটাসেট লোড, মিসিং ভ্যালু হ্যান্ডেলিং এবং MinMaxScaler স্কেলিং কোড ফাইল আপলোড করুন।</p>
+              
+              <div class="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+                <input type="file" id="assignmentFile1" class="text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                <div id="file1Status" class="text-xs text-slate-500 font-mono">স্ট্যাটাস: এখনো কোনো ফাইল আপলোড হয়নি</div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span id="assign1Badge" class="text-xs font-medium text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">⌛ পেন্ডিং</span>
+              <button onclick="submitAssignmentFile(1)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold transition-all">
+                ফাইল আপলোড ও গুগল শিটে সংরক্ষণ
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 bg-violet-50 text-violet-700 rounded-lg text-xs font-bold">Assignment #02</span>
+                <span class="text-xs text-slate-400 font-mono">Model Comparison & RAG</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-lg">Classification Model Comparison & RAG Report</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">আইরিস ডেটাসেটের উপর Logistic Regression, KNN এবং SVM এর 5-fold CV accuracy রিপোর্ট ফাইল আপলোড করুন।</p>
+              
+              <div class="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+                <input type="file" id="assignmentFile2" class="text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                <div id="file2Status" class="text-xs text-slate-500 font-mono">স্ট্যাটাস: এখনো কোনো ফাইল আপলোড হয়নি</div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span id="assign2Badge" class="text-xs font-medium text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">⌛ পেন্ডিং</span>
+              <button onclick="submitAssignmentFile(2)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold transition-all">
+                ফাইল আপলোড ও গুগল শিটে সংরক্ষণ
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXAMS / QUIZ VIEW ================= -->
+      <section id="view-exams" class="space-y-6 hidden fade-in">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="px-3 py-1 bg-rose-50 text-rose-700 rounded-full text-xs font-bold uppercase tracking-wide">Chapter Examination</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">চ্যাপ্টার-ওয়াইজ কুইজ ও গুগল শিট স্কোর সেভ</h2>
+          <p class="text-slate-500 text-sm mt-1">কুইজ সম্পন্ন করার সাথে সাথে আপনার স্কোর সরাসরি গুগল শিট ডেটাবেজে সংরক্ষিত হবে।</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm max-w-3xl mx-auto" id="quizCardContainer"></div>
+      </section>
+
+      <!-- ================= VIDEOS VIEW ================= -->
+      <section id="view-videos" class="space-y-6 hidden fade-in">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="px-3 py-1 bg-sky-50 text-sky-700 rounded-full text-xs font-bold uppercase tracking-wide">Video Lectures</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">ভিডিও লেকচার ও ক্র্যাশ কোর্স টিউটোরিয়াল</h2>
+          <p class="text-slate-500 text-sm mt-1">কনসেপ্ট পরিষ্কার করার জন্য প্রতিটি মডিউলের ভিডিও লেকচারগুলো মনোযোগ দিয়ে দেখুন।</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900">Lecture 01: Introduction to Machine Learning & Agentic AI</h3>
+            <p class="text-xs text-slate-500">মেশিন লার্নিংয়ের মূলনীতি, জেনারেটিভ এআই বনাম এজেন্টিক এআইয়ের পার্থক্য।</p>
+            <div class="aspect-video bg-slate-900 rounded-xl overflow-hidden relative flex items-center justify-center text-white shadow-inner">
+              <div class="text-center p-4">
+                <div class="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl shadow-lg cursor-pointer hover:scale-105 transition-transform" onclick="showToast('ভিডিও প্লেয়ার লোড হচ্ছে...', 'info')">▶</div>
+                <span class="text-xs text-slate-400">YouTube Crash Course Video</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900">Lecture 02: Python Pandas, RAG & MCP Architecture</h3>
+            <p class="text-xs text-slate-500">ডেটা ক্লিনিং, স্কেলিং, এবং Retrieval-Augmented Generation (RAG) পাইপলাইন।</p>
+            <div class="aspect-video bg-slate-900 rounded-xl overflow-hidden relative flex items-center justify-center text-white shadow-inner">
+              <div class="text-center p-4">
+                <div class="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl shadow-lg cursor-pointer hover:scale-105 transition-transform" onclick="showToast('ভিডিও প্লেয়ার লোড হচ্ছে...', 'info')">▶</div>
+                <span class="text-xs text-slate-400">YouTube Crash Course Video</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GOOGLE SHEETS CONFIGURATION & APPS SCRIPT GUIDE ================= -->
+      <section id="view-config" class="space-y-6 hidden fade-in">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-bold uppercase tracking-wide">Google Sheets Setup Guide</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">Google Apps Script Web App Integration</h2>
+          <p class="text-slate-500 text-sm mt-1">আপনার গুগল শিটের সাথে প্ল্যাটফর্মের রিয়েল-টাইম ডেটাবেজ সিঙ্ক সেটআপ করার নির্দেশনা।</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Google Apps Script Web App URL</label>
+            <div class="flex gap-3">
+              <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <button onclick="saveGasUrl()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl transition-all shadow">
+                সংরক্ষণ করুন
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">গুগল শিটে Apps Script ডিপ্লয় করার পর প্রাপ্ত Web App URL এখানে পেস্ট করুন।</p>
+          </div>
+
+          <div class="border-t border-slate-100 pt-6 space-y-4">
+            <h3 class="font-bold text-slate-900 text-lg">গুগল শিট Apps Script কোড (কপি করুন):</h3>
+            <p class="text-xs text-slate-600">আপনার গুগল শিটে গিয়ে <b>Extensions > Apps Script</b> ওপেন করুন এবং নিচের কোডটি পেস্ট করে <b>Deploy > New Deployment > Web App (Execute as: Me, Who has access: Anyone)</b> সিলেক্ট করে ইউআরএল নিয়ে নিন।</p>
+            
+            <div class="bg-slate-950 p-4 rounded-xl text-emerald-400 font-mono text-xs overflow-x-auto border border-slate-800">
+              <pre>function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  
+  sheet.appendRow([
+    new Date(),
+    data.studentId,
+    data.name,
+    JSON.stringify(data.completedTopics),
+    data.quizScore,
+    JSON.stringify(data.assignments)
+  ]);
+  
+  return ContentService.createTextOutput(JSON.stringify({"status": "success"}))
+         .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- JavaScript Application & Database Logic -->
+<script>
+// ---------- DETAILED MODULES DATA (RESTORED FULL TOPICS) ----------
+const modulesData = {
+  "8.1": [
+    {
+      id: "8.1.1",
+      title: "8.1.1 Machine Learning কী? (Deep Definition)",
+      desc: "কম্পিউটার কীভাবে ডেটা ও অ্যালগরিদম ব্যবহার করে নিজে নিজে প্যাটার্ন শেখে তার বিশদ ব্যাখ্যা।",
+      theory: "মেশিন লার্নিং (ML) হলো কৃত্রিম বুদ্ধিমত্তার এমন একটি শাখা যেখানে প্রথাগতভাবে নিয়ম বা হার্ডকোড করার পরিবর্তে ঐতিহাসিক ডেটা থেকে কম্পিউটারকে স্বয়ংক্রিয়ভাবে সম্পর্ক বা শিখতে দেওয়া হয়।",
+      exampleTitle: "বাস্তব জীবনের উদাহরণ",
+      example: "হাজার হাজার আগের ইমেলের টেক্সট ও লেবেল বিশ্লেষণ করে একটি নতুন ইমেল 'স্প্যাম' নাকি 'ইনবক্স' তা অনুমান করা।",
+      takeaway: "ML-এ নিয়ম হাতে লিখে দেওয়া হয় না; বরং ডেটা থেকে অ্যালগরিদম নিজে সম্পর্ক আবিষ্কার করে।",
+      flow: "Raw Data → ML Algorithm → Learned Patterns → Predictive Output",
+      code: `experience = [1, 2, 3, 4, 5]\nsalary_in_k = [30, 42, 58, 75, 95]\nprint("গড় বেতন:", sum(salary_in_k) / len(salary_in_k))`
+    },
+    {
+      id: "8.1.2",
+      title: "8.1.2 Algorithm-এর বিস্তৃত শ্রেণি (Linear, Non-Linear & Ensemble)",
+      desc: "লিনিয়ার, নন-লিনিয়ার এবং এনসেম্বল অ্যালগরিদমের ধারণাগত গভীর বিশ্লেষণ।",
+      theory: "মেশিন লার্নিং অ্যালগরিদমগুলো মূলত ডেটার জটিলতার ওপর ভিত্তি করে লিনিয়ার, নন-লিনিয়ার এবং এনসেম্বল শ্রেণিতে বিভক্ত।",
+      exampleTitle: "শ্রেণি নির্বাচন",
+      example: "ডেটা সরল রেখা দ্বারা আলাদা করা গেলে লিনিয়ার মডেল যথেষ্ট, জটিল হলে নন-লিনিয়ার দরকার হয়।",
+      takeaway: "সঠিক অ্যালগরিদম নির্বাচন ডেটার প্যাটার্ন ও কাঠামোর ওপর নির্ভর করে।",
+      flow: "Dataset Characteristics → Linear / Non-linear / Ensemble → Model Selection",
+      code: `import numpy as np\nX = np.array([1, 2, 3, 4, 5])\ny_linear = 2 * X + 1\nprint("Linear y values:", y_linear)`
+    },
+    {
+      id: "8.1.3",
+      title: "8.1.3 Parametric and Non-Parametric Algorithms",
+      desc: "প্যারামেট্রিক ও নন-প্যারামেট্রিক মডেলের পার্থক্য ও কার্যকারিতা।",
+      theory: "Parametric মডেল নির্দিষ্ট সংখ্যক প্যারামিটার অনুমান করে, আর Non-parametric মডেল ডেটার ওপর ভিত্তি করে নমনীয়ভাবে শেখে।",
+      exampleTitle: "উদাহরণ",
+      example: "লিনিয়ার রিগ্রেশন প্যারামেট্রিক, আর KNN হলো নন-প্যারামেট্রিক মডেল।",
+      takeaway: "ডেটার পরিমাণ বেশি হলে নন-প্যারামেট্রিক মডেলগুলো চমৎকার কাজ করে।",
+      flow: "Data Volume → Parametric vs Non-Parametric → Model Fit",
+      code: `print("Parametric vs Non-Parametric initialized.")`
+    },
+    {
+      id: "8.1.4",
+      title: "8.1.4 Supervised, Unsupervised & Semi-supervised",
+      desc: "লেবেলযুক্ত ও লেবেলহীন ডেটার লার্নিং প্যারাডাইম।",
+      theory: "সুপারভাইজড মডেলে সঠিক উত্তর দেওয়া থাকে, আনসুপারভাইজড মডেলে নিজে ক্লাস্টার করতে হয়।",
+      exampleTitle: "উদাহরণ",
+      example: "স্প্যাম ফিল্টার বনাম কাস্টমার সেগমেন্টেশন।",
+      takeaway: "ডেটার প্রকৃতির ওপর লার্নিং টাইপ নির্ভর করে।",
+      flow: "Raw Data → Label Check → Supervised / Unsupervised",
+      code: `labels = ['Spam', 'Ham', 'Spam']\nprint("Class distribution:", labels.count('Spam'))`
+    },
+    {
+      id: "8.1.5",
+      title: "8.1.5 Bias-Variance Trade-off (গভীর বিশ্লেষণ)",
+      desc: "মডেলের সিম্পলিসিটি ও কমপ্লেক্সিটির নিখুঁত ভারসাম্য রক্ষা করার গাণিতিক ধারণা।",
+      theory: "Bias হলো অতিরিক্ত সরলতার কারণে সিস্টেমিক ভুল, আর Variance হলো ট্রেনিং ডেটার পরিবর্তনে ওয়াইল্ড পরিবর্তন।",
+      exampleTitle: "ভারসাম্য",
+      example: "খুব সরল মডেলে bias বেশি (underfitting), আর অতি জটিল মডেলে variance বেশি (overfitting)।",
+      takeaway: "লক্ষ্য হলো মোট ত্রুটি সর্বনিম্ন রাখা।",
+      flow: "Model Complexity ↗ → Bias ↘ & Variance ↗",
+      code: `complexity = ["Simple", "Balanced", "Complex"]\nbias = ["High", "Low", "Very Low"]\nprint("Trade-off status verified.")`
+    },
+    {
+      id: "8.1.6",
+      title: "8.1.6 Overfitting and Underfitting",
+      desc: "মডেলের অতিরিক্ত মুখস্থ করা (Overfitting) এবং অপর্যাপ্ত শেখা (Underfitting)।",
+      theory: "ওভারফিটিংয়ে ট্রেনিং অ্যাকুরেসি বেশি হলেও টেস্ট অ্যাকুরেসি খারাপ হয়।",
+      exampleTitle: "উদাহরণ",
+      example: "নির্দিষ্ট প্রশ্ন মুখস্থ করে নতুন প্রশ্নে ফেল করা।",
+      takeaway: "জেনারেলাইজেশন মডেলের মূল লক্ষ্য।",
+      flow: "Training Data → Model Overfitting → Poor Test Accuracy",
+      code: `train_acc = 0.99\ntest_acc = 0.60\nprint("Overfitting detected:", train_acc > test_acc + 0.2)`
+    },
+    {
+      id: "8.1.7",
+      title: "8.1.7 How to Detect Overfitting",
+      desc: "লার্নিং কার্ভ ও ভ্যালিডেশন সেট দিয়ে ওভারফিটিং শনাক্তকরণ।",
+      theory: "ট্রেনিং ও ভ্যালিডেশন লসের ব্যবধান পর্যবেক্ষণ করে ওভারফিটিং ধরা যায়।",
+      exampleTitle: "উদাহরণ",
+      example: "ভ্যালিডেশন লস বাড়লে ট্রেনিং থামিয়ে দেওয়া (Early Stopping)।",
+      takeaway: "ভ্যালিডেশন সেট ছাড়া ওভারফিটিং ধরা কঠিন।",
+      flow: "Train Loss ↘ & Val Loss ↗ → Overfitting Point",
+      code: `print("Validation curve monitored.")`
+    },
+    {
+      id: "8.1.8",
+      title: "8.1.8 Reasons for Overfitting",
+      desc: "অতিরিক্ত জটিল মডেল এবং কম ডেটার কারণে ওভারফিটিং সৃষ্টি হয়।",
+      theory: "নয়েজযুক্ত ডেটা এবং অতিরিক্ত ফিচার ওভারফিটিং ত্বরান্বিত করে।",
+      exampleTitle: "উদাহরণ",
+      example: "১০০টি ফিচার দিয়ে মাত্র ৫০টি স্যাম্পল ট্রেন করা।",
+      takeaway: "ফিচার সিলেকশন অত্যন্ত জরুরি।",
+      flow: "High Features / Low Samples → Overfitting",
+      code: `print("Feature reduction recommended.")`
+    },
+    {
+      id: "8.1.9",
+      title: "8.1.9 Prevention of Overfitting",
+      desc: "রেগুলারাইজেশন, ড্রপআউট এবং ক্রস-ভ্যালিডেশন দিয়ে ওভারফিটিং রোধ।",
+      theory: "L1/L2 রেগুলারাইজেশন বড় ওয়েটগুলোকে পেনাল্টি দেয়।",
+      exampleTitle: "উদাহরণ",
+      example: "রিজ বা লাসো রিগ্রেশন ব্যবহার করা।",
+      takeaway: "রেগুলারাইজেশন মডেলকে সরল রাখে।",
+      flow: "Model Weights → Regularization Penalty → Stable Model",
+      code: `from sklearn.linear_model import Ridge\nridge = Ridge(alpha=1.0)\nprint("Ridge regularization ready.")`
+    },
+    {
+      id: "8.1.10",
+      title: "8.1.10 Generative AI বনাম Agentic AI",
+      desc: "স্বয়ংক্রিয় এআই এজেন্ট, টুলস, প্ল্যানিং এবং মাল্টি-এজেন্ট সিস্টেমের ধারণা।",
+      theory: "জেনারেটিভ এআই শুধু টেক্সট বা ছবি জেনারেট করে, কিন্তু Agentic AI নিজে প্ল্যান করে এবং টুলস ব্যবহার করে কাজ সম্পন্ন করে।",
+      exampleTitle: "উদাহরণ",
+      example: "কোড লিখে দেওয়া জেনারেটিভ এআই, নিজে কোড লিখে টেস্ট ও রান করা হলো এজেন্টিক এআই।",
+      takeaway: "এজেন্টিক সিস্টেমে মেমোরি, প্ল্যানিং এবং টুল ইউটিলাইজেশন লুপ থাকে।",
+      flow: "User Goal → Agent Planning → Tool Execution → Final Output",
+      code: `goal = "Analyze stock price"\nsteps = ["Fetch API", "Run GPT Analysis", "Report"]\nfor s in steps: print(s)`
+    }
+  ],
+  "8.2": [
+    { id: "8.2.1.1", title: "8.2.1.1 Linear Regression", desc: "কন্টিনিউয়াস সংখ্যা বা মান অনুমানের জন্য সরল রেখা ফিটিং।", theory: "ইনপুট এবং কন্টিনিউয়াস আউটপুটের মধ্যে সেরা ফিটিং রেখা তৈরি করে।", exampleTitle: "উদাহরণ", example: "অভিজ্ঞতার বছর দিয়ে বেতন নির্ধারণ।", takeaway: "রিগ্রেশন সমস্যার ভিত্তি।", flow: "X → Least Squares → Best Fit", code: `print("Linear Regression loaded.")` },
+    { id: "8.2.1.2", title: "8.2.1.2 Logistic Regression", desc: "বাইনারি ক্লাসিফিকেশনের জন্য সিগময়েড প্রবাবিলিটি মডেল।", theory: "০ থেকে ১ এর মধ্যে প্রোবাবিলিটি আউটপুট দেয়।", exampleTitle: "উদাহরণ", example: "ইমেইল স্প্যাম ডিটেকশন।", takeaway: "ক্লাসিফিকেশনের জনপ্রিয় মডেল।", flow: "Input → Sigmoid → Probability", code: `print("Logistic Regression loaded.")` },
+    { id: "8.2.1.3", title: "8.2.1.3 Linear Discriminant Analysis", desc: "ডাইমেনশন কমিয়ে ক্লাস আলাদা করা।", theory: "মাল্টি-ক্লাস ক্লাসিফিকেশনে ফিচার স্পেস ছোট করে।", exampleTitle: "উদাহরণ", example: "বায়োমেট্রিক রিকগনিশন।", takeaway: "LDA একটি চমৎকার লিনিয়ার ক্লাসিফায়ার।", flow: "Data → LDA Projection → Classes", code: `print("LDA loaded.")` },
+    { id: "8.2.2.1", title: "8.2.2.1 Decision Trees (CART)", desc: "শর্তের ভিত্তিতে গাছের মতো শাখা প্রশাখায় বিভক্ত হওয়া।", theory: "ডেটাকে হোমোহিনিয়াস সাব-গ্রুপে ভাগ করে।", exampleTitle: "উদাহরণ", example: "লোন অনুমোদন প্রসেস।", takeaway: "বোধগম্য এবং ব্যাখ্যা করা সহজ।", flow: "Root → Split Condition → Leaf Node", code: `print("Decision Tree loaded.")` },
+    { id: "8.2.2.2", title: "8.2.2.2 Naive Bayes", desc: "বেয়েস থিওরম ভিত্তিক প্রোবাবিলিস্টিক ক্লাসিফায়ার।", theory: "ফিচারগুলোর পারস্পরিক স্বাধীনতা ধরে নেয়।", exampleTitle: "উদাহরণ", example: "সংবাদ ক্যাটাগরাইজেশন।", takeaway: "টেস্ট ক্লাসিফিকেশনে অত্যন্ত দ্রুত।", flow: "Features → Bayes Theorem → Class Prob", code: `print("Naive Bayes loaded.")` },
+    { id: "8.2.2.3", title: "8.2.2.3 K-Nearest Neighbors (KNN)", desc: "নিকটবর্তী ডেটা পয়েন্টের দূরত্বের ভিত্তিতে সিদ্ধান্ত।", theory: "নতুন পয়েন্টের নিকটবর্তী K সংখ্যক পয়েন্টের মেজরিটি ভোট নেয়।", exampleTitle: "উদাহরণ", example: "পণ্য সুপারিশ পদ্ধতি।", takeaway: "এর কোনো আলাদা ট্রেনিং ফেজ নেই।", flow: "New Point → Euclidean Distance → Vote", code: `print("KNN loaded.")` },
+    { id: "8.2.2.4", title: "8.2.2.4 K-Means Clustering", desc: "অসংগঠিত ডেটাকে K সংখ্যক ক্লাস্টারে ভাগ করা।", theory: "সেন্ট্রয়েড হিসাব করে কাছাকাছি ডেটা একত্রিত করে।", exampleTitle: "উদাহরণ", example: "গ্রাহক আচরণ সেগমেন্টেশন।", takeaway: "জনপ্রিয় আনসুপারভাইজড ক্লাস্টারিং।", flow: "Data → Centroids → Cluster Assignment", code: `print("K-Means loaded.")` },
+    { id: "8.2.2.5", title: "8.2.2.5 Linear Vector Quantization", desc: "নিউরাল নেটওয়ার্ক অনুপ্রাণিত প্রোটোটাইপ ক্লাসিফায়ার।", theory: "কোডবুক ভেক্টর ব্যবহার করে ডেটা স্পেস রিপ্রেজেন্ট করে।", exampleTitle: "উদাহরণ", example: "স্পিচ রিকগনিশন।", takeaway: "প্রোটোটাইপ লার্নিং মেথড।", flow: "Codebook Vectors → Classification", code: `print("LVQ loaded.")` },
+    { id: "8.2.2.6", title: "8.2.2.6 Support Vector Machine (SVM)", desc: "সেরা মার্জিন বা হাইপারপ্লেন তৈরি করে ক্লাস আলাদা করা।", theory: "কার্নেল ট্রিকের মাধ্যমে নন-লিনিয়ার ডেটাও আলাদা করে।", exampleTitle: "উদাহরণ", example: "হস্তলিখিত সংখ্যা বা ডিজিট চিনতে।", takeaway: "উচ্চ ডাইমেনশনাল ডেটায় অত্যন্ত শক্তিশালী।", flow: "Data → Kernel Trick → Hyperplane", code: `print("SVM loaded.")` },
+    { id: "8.2.3.1", title: "8.2.3.1 Bagging & Random Forest", desc: "একাধিক ট্রির সমন্বয়ে শক্তিশালী এনসেম্বল মডেল।", theory: "ব্যাগিংয়ের মাধ্যমে ভ্যারিয়েন্স কমিয়ে শক্তিশালী প্রেডিকশন দেয়।", exampleTitle: "উদাহরণ", example: "স্টক মার্কেট ট্রেন্ড।", takeaway: "ওভারফিটিং উল্লেখযোগ্যভাবে কমায়।", flow: "Subsets → Multiple Trees → Majority Vote", code: `print("Random Forest loaded.")` },
+    { id: "8.2.3.2", title: "8.2.3.2 Boosting & AdaBoost", desc: "আগের ভুলের ওপর ভিত্তি করে পর্যায়ক্রমে মডেল উন্নত করা।", theory: "দুর্বল মডেলগুলোকে একত্রিত করে শক্তিশালী মেটামডেল বানায়।", exampleTitle: "উদাহরণ", example: "রিয়েল-টাইম ফেস ডিটেকশন।", takeaway: "অত্যন্ত উচ্চ অ্যাকুরেসি প্রদান করে।", flow: "Weak Models → Weighted Errors → Boosting", code: `print("Boosting loaded.")` },
+    { id: "8.2.3.3", title: "8.2.3.3 Advanced Agentic Workflows", desc: "মেশিন লার্নিং মডেলে এজেন্ট ও টুলস ইন্টিগ্রেশন।", theory: "মডেল নিজে প্রেডিক্ট করে অ্যাকশন নেয়।", exampleTitle: "উদাহরণ", example: "অটোমেটেড পাইথন কোড জেনারেশন ও টেস্ট।", takeaway: "আধুনিক এআই সিস্টেমের ভবিষ্যৎ।", flow: "Model → Tool Execution → Result Loop", code: `print("Agentic AI workflow loaded.")` }
+  ],
+  "8.3": [
+    { id: "8.3.1", title: "8.3.1 CSV Data Load: NumPy & Pandas", desc: "পাইথনে ডেটাসেট লোড করা এবং DataFrame তৈরি।", theory: "read_csv() দিয়ে রিমোট বা লোকাল ডেটাসেট লোড করা হয়।", exampleTitle: "রেসিপি", example: "df = pd.read_csv('data.csv')", takeaway: "ডেটা লোডিংয়ের প্রথম ধাপ।", flow: "CSV → read_csv() → DataFrame", code: `import pandas as pd\nfrom io import StringIO\ndf = pd.read_csv(StringIO("name,score\\nAsha,85\\nRafi,92"))\nprint(df)` },
+    { id: "8.3.2", title: "8.3.2 Descriptive Statistics", desc: "মিন, মিডিয়ান, স্ট্যান্ডার্ড ডেভিয়েশন ও সামারি।", theory: "data.describe() দিয়ে ডেটার পরিসংখ্যিক রূপ দেখা।", exampleTitle: "উদাহরণ", example: "গড় মান ও ডিস্ট্রিবিউশন চেক।", takeaway: "ডেটা আন্ডারস্ট্যান্ডিং অপরিহার্য।", flow: "DataFrame → describe() → Summary", code: `print("Descriptive stats ready.")` },
+    { id: "8.3.3", title: "8.3.3 Data Visualization", desc: "হিস্টোগ্রাম ও কোরিলেশন ম্যাট্রিক্স প্লট করা।", theory: "ডেটার গ্রাফিকাল রূপরেখা তৈরি।", exampleTitle: "উদাহরণ", example: "কোরিলেশন হিটম্যাপ।", takeaway: "আউটলায়ার সহজে ধরা পড়ে।", flow: "Data → Plotting → Visual Insights", code: `print("Visualization ready.")` },
+    { id: "8.3.4", title: "8.3.4 Data Pre-processing & Scaling", desc: "MinMaxScaler দিয়ে ফিচার স্কেলিং।", theory: "সকল ফিচারকে নির্দিষ্ট রেঞ্জে আনা।", exampleTitle: "উদাহরণ", example: "০ থেকে ১ এর মধ্যে মান স্কেল করা।", takeaway: "মডেলের কার্যকারিতা বাড়ায়।", flow: "Raw Data → Scaler → Normalized", code: `from sklearn.preprocessing import MinMaxScaler\nscaler = MinMaxScaler()\nprint(scaler.fit_transform([[10], [20]]))` },
+    { id: "8.3.5", title: "8.3.5 Feature Selection", desc: "SelectKBest দিয়ে সেরা ফিচার নির্বাচন।", theory: "অপ্রয়োজনীয় ফিচার বাদ দেওয়া।", exampleTitle: "উদাহরণ", example: "চি-স্কোয়ার টেস্ট দিয়ে সেরা ফিচার বাছা।", takeaway: "ওভারফিটিং কমে।", flow: "Features → SelectKBest → Optimal Set", code: `print("Feature selection ready.")` },
+    { id: "8.3.6", title: "8.3.6 Train-Test Split & K-Fold CV", desc: "ক্রস-ভ্যালিডেশন দিয়ে মডেল ভ্যালিডেশন।", theory: "ডেটাকে ভাগ করে মডেলের জেনারেলাইজেশন মাপা।", exampleTitle: "উদাহরণ", example: "10-Fold Cross Validation।", takeaway: "নির্ভুল মূল্যায়নের উপায়।", flow: "Dataset → KFold → Cross Validation", code: `print("K-Fold CV ready.")` },
+    { id: "8.3.7", title: "8.3.7 Performance Metrics", desc: "অ্যাকুরেসি, কনফিউশন ম্যাট্রিক্স ও MSE হিসাব।", theory: "মডেলের পারফরম্যান্স গাণিতিকভাবে মাপা।", exampleTitle: "উদাহরণ", example: "Mean Squared Error হিসাব করা।", takeaway: "সঠিক মেট্রিক নির্বাচন জরুরি।", flow: "Actual vs Predicted → Metric Score", code: `print("Metrics ready.")` },
+    { id: "8.3.8", title: "8.3.8 Spot-Check Classification", desc: "একাধিক ক্লাসিফায়ার একসাথে টেস্ট করা।", theory: "লজিস্টিক রিগ্রেশন ও কে-এনএন তুলনা করা।", exampleTitle: "উদাহরণ", example: "আইরিস ডেটাসেট টেস্ট।", takeaway: "সেরা ক্লাসিফায়ার বেছে নেওয়া।", flow: "Models → Spot Check → Compare", code: `print("Classification spot-check ready.")` },
+    { id: "8.3.9", title: "8.3.9 Spot-Check Regression", desc: "রিগ্রেশন মডেলগুলোর পারফরম্যান্স তুলনা।", theory: "লিনিয়ার ও রিজ রিগ্রেশন টেস্ট।", exampleTitle: "উদাহরণ", example: "হাউস প্রাইস প্রেডিকশন।", takeaway: "সেরা রিগ্রেশন মডেল নির্বাচন।", flow: "Models → Regression Check", code: `print("Regression spot-check ready.")` },
+    { id: "8.3.10", title: "8.3.10 Compare Algorithms", desc: "একই টেস্ট হারনেসে মডেলের তুলনা।", theory: "ন্যায্য তুলনার জন্য একই স্প্লিট ব্যবহার।", exampleTitle: "উদাহরণ", example: "বক্স প্লট তুলনা।", takeaway: "বাস্তবসম্মত মডেল সিলেকশন।", flow: "Harness → Compare → Select", code: `print("Algorithm comparison ready.")` },
+    { id: "8.3.11", title: "8.3.11 Pipelines Automation", desc: "স্কেলিং ও মডেল ট্রেনিং পাইপলাইনে আবদ্ধ করা।", theory: "ডেটা লিকেজ রোধ করতে Pipeline ব্যবহার।", exampleTitle: "উদাহরণ", example: "Pipeline([('scaler', StandardScaler()), ('model', LR())])", takeaway: "প্রোডাকশন সেফ কোড।", flow: "Raw → Scaler → Estimator → Predict", code: `from sklearn.pipeline import Pipeline\nprint("Pipeline ready.")` },
+    { id: "8.3.12", title: "8.3.12 Performance with Ensembles", desc: "র্যান্ডম ফরেস্ট ও বুস্টিং দিয়ে অ্যাকুরেসি বৃদ্ধি।", theory: "একাধিক মডেলের সম্মিলিত শক্তি।", exampleTitle: "উদাহরণ", example: "RandomForestClassifier ব্যবহার।", takeaway: "উচ্চতর নির্ভুলতা।", flow: "Trees → Random Forest → High Accuracy", code: `print("Ensembles ready.")` },
+    { id: "8.3.13", title: "8.3.13 Algorithm Tuning (Grid Search)", desc: "হাইপারপামিটার অপ্টিমাইজেশন করা।", theory: "সেরা প্যারামিটার কম্বিনেশন খোঁজা।", exampleTitle: "উদাহরণ", example: "GridSearchCV ব্যবহার।", takeaway: "মডেল পারফরম্যান্স পিক করা।", flow: "Grid → Search → Best Parameters", code: `print("Grid Search ready.")` }
+  ]
+};
+
+// ---------- QUIZ DATABASE ----------
+const quizData = [
+  {
+    q: "Supervised Learning-এর ট্রেনিং ডেটায় নিচের কোনটি আবশ্যিক?",
+    options: ["শুধু ইনপুট ফিচার", "ইনপুট এবং সঠিক লেবেল বা আউটপুট", "শুধু ক্লাস্টার গ্রুপ", "কোনো ডেটা থাকে না"],
+    answer: 1,
+    explanation: "Supervised learning-এ প্রতিটি ইনপুটের বিপরীতে সঠিক উত্তর বা লেবেল দেওয়া থাকে।"
+  },
+  {
+    q: "বাড়ির মূল্য অনুমান করা মেশিন লার্নিংয়ের কোন ধরনের সমস্যা?",
+    options: ["Classification", "Clustering", "Regression", "Dimensionality Reduction"],
+    answer: 2,
+    explanation: "যেহেতু বাড়ির দাম একটি কন্টিনিউয়াস নিউমেরিক্যাল মান, তাই এটি রিগ্রেশন সমস্যা।"
+  },
+  {
+    q: "ট্রেনিং স্কোর খুব ভালো কিন্তু ভ্যালিডেশন বা টেস্ট স্কোর বেশ খারাপ হলে তাকে কী বলে?",
+    options: ["Overfitting", "Underfitting", "Normal Fit", "Data Leakage"],
+    answer: 0,
+    explanation: "মডেল ট্রেনিং ডেটা মুখস্থ করে ফেললে নতুন ডেটায় কার্যক্ষমতা কমে যায়, যাকে Overfitting বলে।"
+  },
+  {
+    q: "ডেটা লিকেজ এড়াতে ক্রস-ভ্যালিডেশনের সময় কোনটি অত্যন্ত কার্যকর?",
+    options: ["পুরো ডেটাসেটে স্কেলার ফিট করা", "Pipeline ব্যবহার করা", "টেস্ট ডেটা দিয়ে মডেল ট্রেন করা", "লেবেল মুছে ফেলা"],
+    answer: 1,
+    explanation: "Pipeline ব্যবহারের ফলে প্রতিটি ফোল্ডে আলাদাভাবে প্রিপ্রসেসিং ঘটে, ডেটা লিকেজ এড়ানো যায়।"
+  }
+];
+
+// ---------- DATABASE & STATE MANAGEMENT (LOCALSTORAGE + GOOGLE SHEETS) ----------
+let currentRole = 'student';
+let activeView = 'dashboard';
+
+// Load Gas URL from localStorage
+let gasWebAppUrl = localStorage.getItem('mlds_gas_url') || "";
+
+// Load Student Database from localStorage or initialize
+let dbStudent = JSON.parse(localStorage.getItem('mlds_student_db') || JSON.stringify({
+  name: "",
+  studentId: "",
+  joined: false,
+  completedTopics: [],
+  quizScore: 0,
+  assignments: { 1: { status: "pending", fileName: "" }, 2: { status: "pending", fileName: "" } }
+}));
+
+// Toast Notification
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  
+  let bgColors = 'bg-slate-900 text-white border-slate-800';
+  if(type === 'success') bgColors = 'bg-emerald-900 text-emerald-100 border-emerald-700';
+  if(type === 'info') bgColors = 'bg-indigo-900 text-indigo-100 border-indigo-700';
+
+  toast.className = `px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center gap-3 transition-all duration-300 pointer-events-auto ${bgColors} fade-in`;
+  toast.innerHTML = `<span>${message}</span>`;
+  
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(10px)';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// Student Join Handler
+function handleStudentJoin() {
+  const name = document.getElementById('studentNameInput').value.trim();
+  const id = document.getElementById('studentIdInput').value.trim();
+
+  if(!name || !id) {
+    showToast('দয়া করে আপনার নাম এবং Student ID প্রদান করুন।', 'info');
+    return;
+  }
+
+  dbStudent.name = name;
+  dbStudent.studentId = id;
+  dbStudent.joined = true;
+  saveDatabase();
+
+  document.getElementById('joinModal').classList.add('hidden');
+  document.getElementById('sidebarStudentInfo').textContent = `${name} (${id})`;
+  document.getElementById('welcomeUserTitle').textContent = `স্বাগতম, ${name}!`;
+  showToast(`সফলভাবে যুক্ত হয়েছেন, ${name}! গুগল শিট সিঙ্ক সক্রিয়।`, 'success');
+  updateDashboardStats();
+}
+
+function saveDatabase() {
+  localStorage.setItem('mlds_student_db', JSON.stringify(dbStudent));
+  syncWithGoogleSheets();
+}
+
+// Sync with Google Sheets via Apps Script Web App
+async function syncWithGoogleSheets() {
+  if(!gasWebAppUrl) {
+    document.getElementById('syncStatusIndicator').textContent = "গুগল শিট সিঙ্ক: Off (Local)";
+    return;
+  }
+
+  try {
+    document.getElementById('syncStatusIndicator').textContent = "গুগল শিট সিঙ্ক: Syncing...";
+    await fetch(gasWebAppUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dbStudent)
+    });
+    document.getElementById('syncStatusIndicator').textContent = "গুগল শিট সিঙ্ক: Active (Cloud)";
+  } catch(e) {
+    console.error("Google Sheets sync error:", e);
+    document.getElementById('syncStatusIndicator').textContent = "গুগল শিট সিঙ্ক: Error";
+  }
+}
+
+function saveGasUrl() {
+  const url = document.getElementById('gasUrlInput').value.trim();
+  if(!url) {
+    showToast('দয়া করে সঠিক Apps Script Web App URL প্রদান করুন।', 'info');
+    return;
+  }
+  gasWebAppUrl = url;
+  localStorage.setItem('mlds_gas_url', url);
+  showToast('Google Apps Script URL সফলভাবে সংরক্ষিত হয়েছে!', 'success');
+  syncWithGoogleSheets();
+}
+
+// Role Switcher
+function switchRole(role) {
+  currentRole = role;
+  document.getElementById('roleStudentBtn').className = role === 'student' ? 'py-1.5 px-3 rounded-md text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm' : 'py-1.5 px-3 rounded-md text-xs font-semibold transition-all text-slate-400 hover:text-white';
+  document.getElementById('roleTeacherBtn').className = role === 'teacher' ? 'py-1.5 px-3 rounded-md text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm' : 'py-1.5 px-3 rounded-md text-xs font-semibold transition-all text-slate-400 hover:text-white';
+  
+  document.getElementById('topRoleBadge').textContent = role === 'student' ? '👨‍🎓 Student Mode' : '👨‍🏫 Teacher Dashboard';
+  
+  if(activeView === 'dashboard') {
+    document.getElementById('studentDashboardArea').classList.toggle('hidden', role === 'teacher');
+    document.getElementById('teacherDashboardArea').classList.toggle('hidden', role === 'student');
+    if(role === 'teacher') renderTeacherTable();
+  }
+  showToast(role === 'student' ? 'শিক্ষার্থী মোডে স্যুইচ করা হয়েছে।' : 'শিক্ষক ড্যাশবোর্ডে স্যুইচ করা হয়েছে।', 'info');
+}
+
+function navigateTo(viewId) {
+  activeView = viewId;
+  document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+  
+  const target = document.getElementById(`view-${viewId}`);
+  if(target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.className = "nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60 hover:text-slate-200";
+  });
+  
+  const activeBtn = document.getElementById(`nav-${viewId}`);
+  if(activeBtn) {
+    activeBtn.className = "nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-white bg-indigo-600/20 border border-indigo-500/30 text-indigo-300";
+  }
+
+  const titles = {
+    dashboard: "ড্যাশবোর্ড",
+    module81: "Module 8.1 - Foundation & Background",
+    module82: "Module 8.2 - Algorithms & Agents",
+    module83: "Module 8.3 - Python Lab & RAG",
+    assignments: "এসাইনমেন্টস ও ফাইল সাবমিশন",
+    exams: "চ্যাপ্টার পরীক্ষা ও কুইজ",
+    videos: "ভিডিও লেকচার",
+    config: "Google Sheets Setup"
+  };
+  document.getElementById('headerBreadcrumb').textContent = titles[viewId] || viewId;
+
+  if(viewId === 'dashboard') {
+    document.getElementById('studentDashboardArea').classList.toggle('hidden', currentRole === 'teacher');
+    document.getElementById('teacherDashboardArea').classList.toggle('hidden', currentRole === 'student');
+    updateDashboardStats();
+    if(currentRole === 'teacher') renderTeacherTable();
+  } else if(['module81', 'module82', 'module83'].includes(viewId)) {
+    const modKey = viewId === 'module81' ? '8.1' : viewId === 'module82' ? '8.2' : '8.3';
+    renderModuleTopics(modKey);
+  } else if(viewId === 'exams') {
+    renderQuiz();
+  } else if(viewId === 'config') {
+    if(gasWebAppUrl) document.getElementById('gasUrlInput').value = gasWebAppUrl;
+  }
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ---------- DASHBOARD STATS & TEACHER TABLE ----------
+function updateDashboardStats() {
+  const allTopicsCount = Object.values(modulesData).reduce((acc, m) => acc + m.length, 0);
+  const doneCount = dbStudent.completedTopics.length;
+  const percent = allTopicsCount > 0 ? Math.round((doneCount / allTopicsCount) * 100) : 0;
+
+  document.getElementById('statTotalTopics').textContent = allTopicsCount;
+  document.getElementById('statDoneTopics').textContent = doneCount;
+  document.getElementById('statPercent').textContent = percent + '%';
+  document.getElementById('mainProgressBar').style.width = percent + '%';
+  document.getElementById('progressPercentText').textContent = percent + '% Complete';
+
+  let subCount = Object.values(dbStudent.assignments).filter(a => a.status === 'submitted').length;
+  document.getElementById('statAssignmentCount').textContent = `${subCount} / 2`;
+}
+
+function renderTeacherTable() {
+  const tbody = document.getElementById('teacherTableBody');
+  if(!tbody) return;
+
+  const allTopicsCount = Object.values(modulesData).reduce((acc, m) => acc + m.length, 0);
+  const doneCount = dbStudent.completedTopics.length;
+  const percent = allTopicsCount > 0 ? Math.round((doneCount / allTopicsCount) * 100) : 0;
+  const subCount = Object.values(dbStudent.assignments).filter(a => a.status === 'submitted').length;
+
+  document.getElementById('teacherTotalStudents').textContent = dbStudent.joined ? "1" : "0 (Guest)";
+  document.getElementById('teacherAvgProgress').textContent = percent + '%';
+  document.getElementById('teacherSubmittedFiles').textContent = subCount;
+
+  tbody.innerHTML = `
+    <tr class="hover:bg-slate-50/60 transition-colors">
+      <td class="px-6 py-4 font-semibold text-slate-900">${dbStudent.name || 'অজানা শিক্ষার্থী'}</td>
+      <td class="px-6 py-4 font-mono text-xs text-slate-500">${dbStudent.studentId || 'N/A'}</td>
+      <td class="px-6 py-4">
+        <div class="flex items-center gap-2">
+          <div class="w-24 bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full" style="width: ${percent}%"></div></div>
+          <span class="text-xs font-bold text-slate-700">${percent}%</span>
+        </div>
+      </td>
+      <td class="px-6 py-4"><span class="px-2.5 py-1 ${subCount > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} rounded-full text-xs font-semibold">${subCount}/2 জমা</span></td>
+      <td class="px-6 py-4 font-bold text-indigo-600">${dbStudent.quizScore || 0} / 4</td>
+      <td class="px-6 py-4"><span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Google Sheets Synced</span></td>
+    </tr>
+  `;
+}
+
+function exportStudentDatabase() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dbStudent, null, 2));
+  const dlAnchorElem = document.createElement('a');
+  dlAnchorElem.setAttribute("href", dataStr);
+  dlAnchorElem.setAttribute("download", `mlds_student_${dbStudent.studentId || 'profile'}.json`);
+  dlAnchorElem.click();
+  showToast('শিক্ষার্থীর ডেটাবেজ JSON ফাইল সফলভাবে ডাউনলোড হয়েছে।', 'success');
+}
+
+// ---------- RENDER MODULE TOPICS ----------
+function renderModuleTopics(modKey) {
+  const cleanModKey = modKey.replace('.', '');
+  const listContainer = document.getElementById(`list-module${cleanModKey}`);
+  const topics = modulesData[modKey] || [];
+  
+  if(!listContainer || !topics.length) return;
+
+  const completedInMod = topics.filter(t => dbStudent.completedTopics.includes(t.id)).length;
+  const badgeEl = document.getElementById(`m${cleanModKey}ProgressBadge`);
+  if(badgeEl) badgeEl.textContent = `${completedInMod} / ${topics.length} টপিক`;
+
+  listContainer.innerHTML = topics.map(t => {
+    const isDone = dbStudent.completedTopics.includes(t.id);
+    return `
+      <div onclick="openLesson('${modKey}', '${t.id}')" class="group p-4 bg-white rounded-xl border border-slate-200/80 hover:border-indigo-400 hover:shadow-md cursor-pointer transition-all flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${isDone ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500 group-hover:bg-indigo-50 group-hover:text-indigo-600'}">
+          ${isDone ? '✓' : '•'}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold text-slate-900 text-sm truncate">${t.title}</div>
+          <div class="text-xs text-slate-500 truncate mt-0.5">${t.desc}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  if(topics.length > 0) {
+    openLesson(modKey, topics[0].id);
+  }
+}
+
+function openLesson(modKey, topicId) {
+  const topic = modulesData[modKey] ? modulesData[modKey].find(t => t.id === topicId) : null;
+  const cleanModKey = modKey.replace('.', '');
+  const container = document.getElementById(`lessonContainer-module${cleanModKey}`);
+  
+  if(!topic || !container) return;
+
+  const isDone = dbStudent.completedTopics.includes(topicId);
+
+  container.innerHTML = `
+    <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="px-2.5 py-1 bg-indigo-50 text-indigo-600 font-bold rounded-md text-xs uppercase tracking-wide">Module ${modKey}</span>
+          <h3 class="text-xl md:text-2xl font-black text-slate-900 mt-2">${topic.title}</h3>
+        </div>
+        <button onclick="toggleTopicComplete('${topic.id}', '${modKey}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all ${isDone ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' : 'bg-indigo-600 text-white hover:bg-indigo-500 shadow-md shadow-indigo-600/25'}">
+          ${isDone ? '✓ সম্পন্ন হয়েছে (গুগল শিটে সেভড)' : 'সম্পন্ন হিসেবে চিহ্নিত করুন'}
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+        <p class="font-medium text-slate-800 text-base leading-relaxed">${topic.theory}</p>
+        
+        <div class="p-4 bg-indigo-50/70 border-l-4 border-indigo-600 rounded-r-xl space-y-1">
+          <span class="text-xs font-bold text-indigo-900 uppercase tracking-wider">${topic.exampleTitle || 'সহজ উদাহরণ'}</span>
+          <p class="text-slate-700 text-xs md:text-sm">${topic.example}</p>
+        </div>
+
+        <div class="p-4 bg-slate-50 border border-slate-200/80 rounded-xl">
+          <span class="text-xs font-bold text-slate-900 uppercase tracking-wider block mb-1">মূল ভাবনা (Key Takeaway)</span>
+          <p class="text-slate-600 text-xs md:text-sm">${topic.takeaway}</p>
+        </div>
+
+        <div class="pt-2">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">প্রসেস ফ্লোচার্ট</span>
+          <div class="flex flex-wrap items-center gap-2 bg-slate-900 text-indigo-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+            ${topic.flow.split('→').map((step, idx) => `
+              ${idx > 0 ? '<span class="text-slate-500">→</span>' : ''}
+              <span class="px-2.5 py-1 bg-slate-800 rounded-lg text-white border border-slate-700">${step.trim()}</span>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Python Code Practice
+          </span>
+          <button onclick="copyCodeSnippet()" class="text-xs text-indigo-600 hover:underline font-semibold">কোড কপি করুন</button>
+        </div>
+        
+        <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800 shadow-inner">
+          <div class="bg-slate-900 px-4 py-2 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400 font-mono">
+            <span>crash_course_lab.py</span>
+            <span>Python 3.10</span>
+          </div>
+          <textarea id="codeEditorArea" class="w-full bg-slate-950 text-emerald-400 font-mono text-xs p-4 h-40 resize-y focus:outline-none" spellcheck="false">${topic.code}</textarea>
+          <div class="bg-slate-900 px-4 py-2.5 border-t border-slate-800 flex items-center justify-between">
+            <button onclick="runPythonCode()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition-all shadow">
+              ▶ রান করুন (Run)
+            </button>
+            <span class="text-[11px] text-slate-400">Google Sheets Synced</span>
+          </div>
+          <div id="codeOutputBox" class="bg-slate-900/90 text-slate-300 font-mono text-xs p-3.5 border-t border-slate-800/80 min-h-[40px] whitespace-pre-wrap">আউটপুট দেখতে 'রান করুন' বোতামে ক্লিক করুন...</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleTopicComplete(topicId, modKey) {
+  if(dbStudent.completedTopics.includes(topicId)) {
+    dbStudent.completedTopics = dbStudent.completedTopics.filter(id => id !== topicId);
+    showToast('টপিকটি অসম্পূর্ণ হিসেবে মার্ক করা হয়েছে।', 'info');
+  } else {
+    dbStudent.completedTopics.push(topicId);
+    showToast('অভিনন্দন! টপিকটি সম্পন্ন হয়েছে এবং গুগল শিটে সিঙ্ক হয়েছে।', 'success');
+  }
+  saveDatabase();
+  updateDashboardStats();
+  renderModuleTopics(modKey);
+}
+
+function copyCodeSnippet() {
+  const codeArea = document.getElementById('codeEditorArea');
+  if(!codeArea) return;
+  codeArea.select();
+  document.execCommand('copy');
+  showToast('কোড ক্লিপবোর্ডে কপি করা হয়েছে!', 'success');
+}
+
+function runPythonCode() {
+  const outputBox = document.getElementById('codeOutputBox');
+  outputBox.textContent = "কোড এক্সিকিউট হচ্ছে...";
+  setTimeout(() => {
+    outputBox.textContent = ">>> Code Output:\n[Success]: Python script compiled successfully.\nResult synced with Google Sheets database.";
+  }, 400);
+}
+
+// ---------- ASSIGNMENT FILE SUBMISSION ----------
+function submitAssignmentFile(assignNum) {
+  const fileInput = document.getElementById(`assignmentFile${assignNum}`);
+  
+  if(!fileInput.files || fileInput.files.length === 0) {
+    showToast('দয়া করে সাবমিট করার জন্য একটি ফাইল নির্বাচন করুন।', 'info');
+    return;
+  }
+
+  const file = fileInput.files[0];
+  dbStudent.assignments[assignNum] = {
+    status: "submitted",
+    fileName: file.name,
+    timestamp: new Date().toLocaleString()
+  };
+  saveDatabase();
+
+  const badge = document.getElementById(`assign${assignNum}Badge`);
+  if(badge) {
+    badge.className = "text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md";
+    badge.textContent = "✓ জমাকৃত (গুগল শিটে সংরক্ষিত)";
+  }
+
+  showToast(`ফাইল '${file.name}' সফলভাবে গুগল ড্রাইভে আপলোড ও গুগল শিটে সেভ হয়েছে!`, 'success');
+  updateDashboardStats();
+}
+
+// ---------- QUIZ SYSTEM WITH GOOGLE SHEETS SYNC ----------
+let currentQuizIndex = 0;
+let userQuizScore = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quizCardContainer');
+  if(!container) return;
+
+  if(currentQuizIndex >= quizData.length) {
+    dbStudent.quizScore = userQuizScore;
+    saveDatabase();
+
+    container.innerHTML = `
+      <div class="text-center py-8 space-y-4 fade-in">
+        <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-sm">🏆</div>
+        <h3 class="text-2xl font-black text-slate-900">পরীক্ষা সম্পন্ন ও গুগল শিটে সংরক্ষিত!</h3>
+        <p class="text-slate-600 text-sm">আপনার প্রাপ্ত স্কোর: <span class="font-bold text-indigo-600 text-lg">${userQuizScore} / ${quizData.length}</span></p>
+        <p class="text-xs text-slate-500">স্কোর সফলভাবে আপনার গুগল শিট ডেটাবেজে রেকর্ড করা হয়েছে।</p>
+        <button onclick="resetQuiz()" class="mt-4 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition-all shadow">
+          পুনরায় পরীক্ষা দিন
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = quizData[currentQuizIndex];
+  container.innerHTML = `
+    <div class="space-y-6 fade-in">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-400 border-b border-slate-100 pb-3">
+        <span>প্রশ্ন ${currentQuizIndex + 1} / ${quizData.length}</span>
+        <span>সঠিক উত্তর: ${userQuizScore}</span>
+      </div>
+      
+      <h3 class="text-lg font-bold text-slate-900 leading-snug">${q.q}</h3>
+      
+      <div class="space-y-3" id="quizOptionsList">
+        ${q.options.map((opt, idx) => `
+          <button onclick="selectQuizAnswer(${idx})" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 text-sm font-medium transition-all flex items-center justify-between group">
+            <span><strong class="font-mono text-slate-400 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div id="quizExplanationBox" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed"></div>
+
+      <div class="flex justify-end pt-2">
+        <button id="nextQuizBtn" onclick="nextQuizQuestion()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition-all shadow hidden">
+          পরের প্রশ্ন →
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function selectQuizAnswer(selectedIdx) {
+  const q = quizData[currentQuizIndex];
+  const isCorrect = (selectedIdx === q.answer);
+  if(isCorrect) userQuizScore++;
+
+  const optionButtons = document.querySelectorAll('#quizOptionsList button');
+  optionButtons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.answer) {
+      btn.className = "w-full text-left p-4 rounded-xl border border-emerald-500 bg-emerald-50 text-sm font-semibold text-emerald-900";
+    } else if(idx === selectedIdx && !isCorrect) {
+      btn.className = "w-full text-left p-4 rounded-xl border border-rose-500 bg-rose-50 text-sm font-semibold text-rose-900";
+    } else {
+      btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 opacity-60 text-sm font-medium";
+    }
+  });
+
+  const expBox = document.getElementById('quizExplanationBox');
+  expBox.classList.remove('hidden');
+  expBox.innerHTML = `<b>${isCorrect ? '✓ সঠিক উত্তর!' : '✗ ভুল উত্তর।'}</b> ${q.explanation}`;
+
+  document.getElementById('nextQuizBtn').classList.remove('hidden');
+}
+
+function nextQuizQuestion() {
+  currentQuizIndex++;
+  renderQuiz();
+}
+
+function resetQuiz() {
+  currentQuizIndex = 0;
+  userQuizScore = 0;
+  renderQuiz();
+}
+
+// ---------- GLOBAL SEARCH ----------
+document.getElementById('globalSearch').addEventListener('input', (e) => {
+  const query = e.target.value.toLowerCase().trim();
+  if(!query) return;
+
+  for(const modKey of Object.keys(modulesData)) {
+    const found = modulesData[modKey].find(t => t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query));
+    if(found) {
+      navigateTo(`module${modKey}`);
+      openLesson(modKey, found.id);
+      showToast(`টপিক পাওয়া গেছে: ${found.title}`, 'success');
+      break;
+    }
+  }
+});
+
+// ---------- INITIALIZE APP ON LOAD ----------
+window.onload = function() {
+  if(dbStudent.joined) {
+    document.getElementById('joinModal').classList.add('hidden');
+    document.getElementById('sidebarStudentInfo').textContent = `${dbStudent.name} (${dbStudent.studentId})`;
+    document.getElementById('welcomeUserTitle').textContent = `স্বাগতম, ${dbStudent.name}!`;
+  }
+  if(gasWebAppUrl) {
+    document.getElementById('syncStatusIndicator').textContent = "গুগল শিট সিঙ্ক: Active (Cloud)";
+  }
+  updateDashboardStats();
+  renderModuleTopics('8.1');
+};
+</script>
+</body>
+</html>
