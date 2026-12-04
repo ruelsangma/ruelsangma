@@ -144,3 +144,1019 @@
     .nav-links a,
     .nav-cv-btn {
       font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-cv-btn {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .nav-cv-btn { color: #081220; }
+    .nav-cv-btn:hover { opacity: 0.92; }
+
+    .theme-toggle {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Main Layout */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 36px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avatar-wrap {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avatar-wrap img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sidebar-name {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      text-align: center;
+    }
+
+    .sidebar-role {
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+
+    .meta-list {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value { color: var(--ink); line-height: 1.45; }
+
+    .profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+    .profile-pill {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .profile-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-banner {
+      background: var(--hero-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; font-weight: 600; }
+    .hero-subtitle { font-size: 15.5px; color: var(--muted); margin: 0 0 18px; font-weight: 500; }
+
+    .lead-copy {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+    .tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .content-section { margin-bottom: 40px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 { font-size: 26px; font-weight: 600; margin: 0; }
+
+    .timeline-card,
+    .edu-card,
+    .project-card,
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .timeline-card:hover,
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .card-title { font-size: 17px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+    .card-meta { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 12px; }
+    .timeline-card ul { margin: 0; padding-left: 18px; }
+    .timeline-card li { margin-bottom: 6px; font-size: 14.5px; }
+
+    .research-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      margin: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .research-list li {
+      padding-left: 16px;
+      border-left: 3px solid var(--accent);
+      font-size: 14.8px;
+    }
+
+    .research-list strong { color: var(--ink); }
+
+    .project-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--badge-bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .project-desc { font-size: 14.8px; margin: 0 0 14px; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .btn-primary { color: #081220; }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .media-frame {
+      margin-top: 14px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      position: relative;
+      max-height: 260px;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .media-frame:hover img { transform: scale(1.02); }
+
+    .media-bar {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.78), transparent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 20px 14px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-grid { display: grid; gap: 14px; margin-top: 16px; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    [data-theme="dark"] .status-msg.success {
+      background: #064e3b;
+      color: #d1fae5;
+      border-color: #059669;
+    }
+
+    /* Modals (Lightbox & CV) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .lightbox-box {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 880px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 8px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .lightbox-caption { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0; }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .cv-modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cv-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .cv-modal-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0; }
+    .cv-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cv-viewer-body { padding: 16px 20px 20px; overflow-y: auto; flex: 1; }
+
+    .cv-frame {
+      width: 100%;
+      height: 68vh;
+      min-height: 420px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-soft);
+      display: block;
+    }
+
+    .cv-fallback { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 880px) {
+      .page-shell { grid-template-columns: 1fr; gap: 28px; margin-top: 24px; }
+      .sidebar { position: static; }
+    }
+
+    @media (max-width: 720px) {
+      .menu-btn { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 24px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .hero-banner { padding: 22px; }
+      .hero-banner h1 { font-size: 30px; }
+      .cv-frame { height: 55vh; min-height: 300px; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Ruel Sangma</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="nav-cv-btn" id="openCvModalBtn" type="button">CV</button>
+      </nav>
+
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Toggle dark or light mode">
+          <span id="themeIcon">🌙</span> <span id="themeText">Dark</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell" id="top">
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <img src="assets/profile.jpg" alt="Portrait of Ruel Sangma">
+      </div>
+      <h2 class="sidebar-name serif-heading">Ruel Sangma</h2>
+      <p class="sidebar-role">
+        Assistant Director (Senior Assistant Secretary)<br>
+        BIAM Foundation · Ministry of Public Administration, Bangladesh
+      </p>
+
+      <div class="meta-list">
+        <div>
+          <span class="meta-label">Focus Areas</span>
+          <div class="meta-value">Public Administration · E-Government · Governance</div>
+        </div>
+
+        <div>
+          <span class="meta-label">Education</span>
+          <div class="meta-value">
+            MPA in International Economic Relations, BIGM, University of Dhaka<br>
+            MSS &amp; BSS, Peace and Conflict Studies, University of Dhaka
+          </div>
+        </div>
+
+        <div>
+          <span class="meta-label">Location</span>
+          <div class="meta-value">Dhaka, Bangladesh</div>
+        </div>
+
+        <div>
+          <span class="meta-label">Email</span>
+          <div class="meta-value">
+            <a href="mailto:ruelsangma@outlook.com">ruelsangma@outlook.com</a>
+          </div>
+        </div>
+
+        <div>
+          <span class="meta-label">Academic &amp; Code Profiles</span>
+          <div class="profile-links">
+            <a class="profile-pill" href="https://github.com/ruelsangma" target="_blank" rel="noopener">GitHub</a>
+            <a class="profile-pill" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>
+            <a class="profile-pill" href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero-banner" id="about">
+        <span class="hero-eyebrow">Bangladesh Civil Service (Administration)</span>
+        <h1>Ruel Sangma</h1>
+        <p class="hero-subtitle">Public Administrator · Governance &amp; Public Management · E-Government · Peacebuilding &amp; Local Justice</p>
+        <p class="lead-copy">
+          Public administrator with around ten years of government service across field administration, local government, land management, humanitarian coordination, and public-sector training.
+        </p>
+        <p>
+          Currently serving as Assistant Director (Senior Assistant Secretary) at BIAM Foundation under the Ministry of Public Administration, focusing on training coordination, institutional administration, programme delivery, and public-sector capacity building. My work explores how institutional reform, digital public services, and evidence-informed policy make governance more accessible and accountable.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Digital Government</span>
+          <span class="tag">Public Sector Reform</span>
+          <span class="tag">Local Governance</span>
+          <span class="tag">Climate Governance</span>
+          <span class="tag">Access to Justice</span>
+        </div>
+      </section>
+
+      <section class="content-section" id="experience">
+        <div class="section-head">
+          <h2>Professional Experience</h2>
+        </div>
+
+        <article class="timeline-card">
+          <h3 class="card-title">Assistant Director (Senior Assistant Secretary) — BIAM Foundation</h3>
+          <div class="card-meta">October 2025 – Present · Ministry of Public Administration, Dhaka</div>
+          <ul>
+            <li>Plan, coordinate, and supervise professional training programmes for civil servants and public officials.</li>
+            <li>Manage course logistics, participant services, training facilities, and institutional administration.</li>
+            <li>Support budgeting, expenditure, procurement, official correspondence, and compliance processes.</li>
+            <li>Coordinate with ministries, senior leadership, and partner institutions to strengthen capacity development.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-card">
+          <h3 class="card-title">Upazila Nirbahi Officer (UNO) — Atpara, Netrokona</h3>
+          <div class="card-meta">December 2024 – August 2025</div>
+          <ul>
+            <li>Led upazila-level administration, development programmes, law and order, disaster preparedness, and relief.</li>
+            <li>Oversaw social safety-net programmes and community initiatives, including housing support for landless and homeless families.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-card">
+          <h3 class="card-title">Chief Executive Officer (Acting) &amp; Executive Officer — Zila Parishad, Madaripur</h3>
+          <div class="card-meta">September 2023 – November 2024</div>
+          <ul>
+            <li>Supported local infrastructure and public service delivery across roads, bridges, schools, and rural markets.</li>
+            <li>Worked on budget execution, procurement, revenue assets, and multi-agency coordination at the district level.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-card">
+          <h3 class="card-title">Upazila Nirbahi Officer (UNO) — Khaliajuri, Netrokona</h3>
+          <div class="card-meta">September 2022 – August 2023</div>
+          <ul>
+            <li>Coordinated local administration, development implementation, public services, and disaster response.</li>
+            <li>Monitored government safety-net and welfare initiatives serving vulnerable rural communities.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-card">
+          <h3 class="card-title">Senior Assistant Secretary / Camp-in-Charge — RRRC, Cox’s Bazar</h3>
+          <div class="card-meta">June 2022 – September 2022</div>
+          <ul>
+            <li>Coordinated camp operations and essential services—shelter, food, WASH, health, and education—in a Rohingya refugee camp.</li>
+            <li>Collaborated with government authorities, UN agencies, and NGOs/INGOs on reporting and emergency response.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-card">
+          <h3 class="card-title">Assistant Commissioner (Land) — Kalmakanda &amp; Durgapur, Netrokona</h3>
+          <div class="card-meta">April 2019 – September 2021</div>
+          <ul>
+            <li>Oversaw land administration, mutation, land records, land revenue, khas land, and dispute resolution.</li>
+            <li>Carried out executive magistracy duties and supported transparent, citizen-oriented land services.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="content-section" id="education">
+        <div class="section-head">
+          <h2>Education</h2>
+        </div>
+
+        <article class="edu-card">
+          <h3 class="card-title">Master of Public Administration (MPA) in International Economic Relations</h3>
+          <div class="card-meta">BIGM (Bangladesh Institute of Governance and Management), University of Dhaka</div>
+          <p class="project-desc" style="margin-bottom:0;">Graduate training in international economic policy, macroeconomic governance, financial analysis, and public financial management.</p>
+        </article>
+
+        <article class="edu-card">
+          <h3 class="card-title">Master of Social Science (MSS) — Peace and Conflict Studies</h3>
+          <div class="card-meta">University of Dhaka, Bangladesh</div>
+          <p class="project-desc" style="margin-bottom:0;">Focused on conflict analysis, peacebuilding, social inclusion, restorative justice, and institutional dispute resolution.</p>
+        </article>
+
+        <article class="edu-card">
+          <h3 class="card-title">Bachelor of Social Science (BSS) — Peace and Conflict Studies</h3>
+          <div class="card-meta">University of Dhaka, Bangladesh</div>
+          <p class="project-desc" style="margin-bottom:0;">Foundational study in socio-political dynamics, human rights, conflict transformation, and community mediation.</p>
+        </article>
+      </section>
+
+      <section class="content-section" id="research">
+        <div class="section-head">
+          <h2>Research Interests</h2>
+        </div>
+
+        <ul class="research-list">
+          <li><strong>E-government and digital public services:</strong> digital transformation, citizen-centred service delivery, public hearing management, and administrative innovation.</li>
+          <li><strong>Public management and governance:</strong> institutional performance, accountability, public-sector capacity development, and evidence-informed policy.</li>
+          <li><strong>Local justice and social peace:</strong> Village Courts, alternative dispute resolution, restorative justice, and grassroots access to justice.</li>
+          <li><strong>Climate finance governance:</strong> climate governance, Green Climate Fund mainstreaming, public financial management, and effective fund utilisation.</li>
+          <li><strong>Data science and AI in government:</strong> responsible use of analytics and machine learning for policy evaluation and administrative decision-making.</li>
+        </ul>
+      </section>
+
+      <section class="content-section" id="projects">
+        <div class="section-head">
+          <h2>Projects &amp; Initiatives</h2>
+        </div>
+
+        <article class="project-card">
+          <span class="project-badge">Academic &amp; Technical Platform</span>
+          <h3 class="card-title">Machine Learning and Data Science Expertise</h3>
+          <div class="card-meta">ML Crash Course Platform v4.0 · Google Sheets Sync</div>
+          <p class="project-desc">Structured learning modules covering foundations, algorithms, agents, Python lab, and RAG workflows with interactive exercises, quizzes, and Google Sheets Apps Script sync.</p>
+          <div class="tag-row" style="margin-top:0; margin-bottom:14px;">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Python Lab</span>
+            <span class="tag">Google Sheets Sync</span>
+          </div>
+          <a class="btn-primary" href="mlds-platform.html" target="_blank" rel="noopener">Open MLDS Platform ↗</a>
+        </article>
+
+        <article class="project-card">
+          <span class="project-badge">Research Tool</span>
+          <h3 class="card-title">Research Skill — Thesis Blueprint &amp; Journal Flow</h3>
+          <div class="card-meta">Interactive Academic Navigator v1.2</div>
+          <p class="project-desc">Interactive research guide structured around journal sections, Chapter 1 checklists, problem matrices, and research question/hypothesis alignment.</p>
+          <div class="tag-row" style="margin-top:0; margin-bottom:14px;">
+            <span class="tag">Thesis Blueprint</span>
+            <span class="tag">Journal Flow</span>
+            <span class="tag">Research Design</span>
+          </div>
+          <a class="btn-primary" href="research-blueprint.html" target="_blank" rel="noopener">Open Research Blueprint ↗</a>
+        </article>
+
+        <article class="project-card">
+          <span class="project-badge">Atpara, Netrokona</span>
+          <h3 class="card-title">Upazila Proshason Bidyaniketon</h3>
+          <div class="card-meta">Educational Access Initiative</div>
+          <p class="project-desc">Established and launched Upazila Proshason Bidyaniketon in Atpara, Netrokona (up to Grade 10) under Upazila Administration leadership to expand access to quality schooling for local children.</p>
+          <div class="media-frame" role="button" tabindex="0" data-src="assets/bidyaniketon.jpg" data-caption="Upazila Proshason Bidyaniketon, Atpara, Netrokona">
+            <img src="assets/bidyaniketon.jpg" alt="Upazila Proshason Bidyaniketon, Atpara, Netrokona">
+            <div class="media-bar">
+              <span>Upazila Proshason Bidyaniketon</span>
+              <span>Click to enlarge</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-badge">Atpara, Netrokona</span>
+          <h3 class="card-title">Upazila Proshason Shisu Park</h3>
+          <div class="card-meta">Child Welfare &amp; Public Space</div>
+          <p class="project-desc">Developed and inaugurated Upazila Proshason Shisu Park in Atpara, Netrokona to provide a safe, welcoming recreational space for children and families.</p>
+          <div class="media-frame" role="button" tabindex="0" data-src="assets/shisu-park.jpg" data-caption="Upazila Proshason Shisu Park, Atpara, Netrokona">
+            <img src="assets/shisu-park.jpg" alt="Upazila Proshason Shisu Park, Atpara, Netrokona">
+            <div class="media-bar">
+              <span>Upazila Proshason Shisu Park</span>
+              <span>Click to enlarge</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-badge">Atpara, Netrokona</span>
+          <h3 class="card-title">Upazila Innovation &amp; Computer Training Centre</h3>
+          <div class="card-meta">Digital Inclusion &amp; Youth Skills</div>
+          <p class="project-desc">Established the Upazila Innovation Centre cum Computer Training Centre in Atpara, Netrokona to support citizen digital services and practical IT/computer training for local youth.</p>
+          <div class="media-frame" role="button" tabindex="0" data-src="assets/innovation-centre.jpg" data-caption="Upazila Innovation & Computer Training Centre, Atpara, Netrokona">
+            <img src="assets/innovation-centre.jpg" alt="Upazila Innovation & Computer Training Centre, Atpara, Netrokona">
+            <div class="media-bar">
+              <span>Upazila Innovation &amp; Computer Training Centre</span>
+              <span>Click to enlarge</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="content-section" id="contact">
+        <div class="section-head">
+          <h2>Contact</h2>
+        </div>
+
+        <div class="contact-card">
+          <p class="project-desc">
+            Open to academic collaboration, research exchange, and public policy discussions on digital governance, local justice, climate finance governance, and institutional innovation.
+          </p>
+          <p style="margin:0 0 16px; font-size:14px;">
+            <strong>Direct Email:</strong> <a href="mailto:ruelsangma@outlook.com">ruelsangma@outlook.com</a>
+          </p>
+
+          <form id="contactForm" class="form-grid" data-formspree-id="">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" required placeholder="Full name">
+            </div>
+            <div class="field">
+              <label for="email">Your Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Write your message..."></textarea>
+            </div>
+            <div>
+              <button class="btn-primary" type="submit">Send Message</button>
+            </div>
+          </form>
+
+          <div id="formStatus" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-box">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image preview">&times;</button>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- CV Viewer & Download Modal -->
+  <div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="cv-modal-box">
+      <div class="cv-modal-header">
+        <h2 class="cv-modal-title" id="cvModalTitle">Curriculum Vitae — Ruel Sangma (PDF)</h2>
+        <div class="cv-actions">
+          <a class="btn-primary" id="cvDownloadLink" href="assets/Ruel_Sangma_CV.pdf" download="Ruel_Sangma_CV.pdf">⬇ Download PDF</a>
+          <a class="btn-secondary" id="cvNewTabLink" href="assets/Ruel_Sangma_CV.pdf" target="_blank" rel="noopener">Open in New Tab ↗</a>
+          <button class="btn-secondary" id="closeCvModalBtn" type="button" aria-label="Close CV modal">&times;</button>
+        </div>
+      </div>
+      <div class="cv-viewer-body">
+        <iframe class="cv-frame" id="cvFrame" src="" title="Ruel Sangma Curriculum Vitae PDF"></iframe>
+        <p class="cv-fallback">
+          If the PDF preview does not render inline on your device or browser, use <strong>Open in New Tab</strong> or <strong>Download PDF</strong> above.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    © <span id="year"></span> Ruel Sangma · Academic &amp; Professional Profile
+  </footer>
+
+  <script>
+    // Update to match your exact PDF path in the GitHub repository
+    const CV_PDF_PATH = "assets/Ruel_Sangma_CV.pdf";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme toggle (Light / Dark)
+    const body = document.body;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    const applyTheme = (theme) => {
+      body.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeText.textContent = "Light";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeText.textContent = "Dark";
+      }
+      try { localStorage.setItem("theme", theme); } catch {}
+    };
+
+    try {
+      applyTheme(localStorage.getItem("theme") || "light");
+    } catch {
+      applyTheme("light");
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Mobile navigation toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll("section[id]");
+    const navItems = Array.from(navLinks.querySelectorAll("a"));
+
+    const setActiveNav = () => {
+      const scrollPos = window.scrollY + 120;
+      let currentId = "";
+      sections.forEach((sec) => {
+        if (sec.offsetTop <= scrollPos) currentId = sec.id;
+      });
+      navItems.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+      });
+    };
+
+    window.addEventListener("scroll", setActiveNav, { passive: true });
+    setActiveNav();
+
+    // Lightbox modal
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    const openLightbox = (src, caption) => {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add("open");
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    };
+
+    document.querySelectorAll(".media-frame").forEach((frame) => {
+      frame.addEventListener("click", () => openLightbox(frame.dataset.src, frame.dataset.caption));
+      frame.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(frame.dataset.src, frame.dataset.caption);
+        }
+      });
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    // CV Viewer & Download Modal
+    const cvModal = document.getElementById("cvModal");
+    const cvFrame = document.getElementById("cvFrame");
+    const cvDownloadLink = document.getElementById("cvDownloadLink");
+    const cvNewTabLink = document.getElementById("cvNewTabLink");
+    const openCvModalBtn = document.getElementById("openCvModalBtn");
+    const closeCvModalBtn = document.getElementById("closeCvModalBtn");
+
+    cvDownloadLink.href = CV_PDF_PATH;
+    cvNewTabLink.href = CV_PDF_PATH;
+
+    const openCvModal = () => {
+      cvFrame.src = CV_PDF_PATH;
+      cvModal.classList.add("open");
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    };
+
+    const closeCvModal = () => {
+      cvModal.classList.remove("open");
+      cvFrame.src = "";
+    };
+
+    openCvModalBtn.addEventListener("click", openCvModal);
+    closeCvModalBtn.addEventListener("click", closeCvModal);
+    cvModal.addEventListener("click", (e) => { if (e.target === cvModal) closeCvModal(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (cvModal.classList.contains("open")) closeCvModal();
+        if (lightbox.classList.contains("open")) closeLightbox();
+      }
+    });
+
+    // Contact form
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formspreeId = contactForm.dataset.formspreeId.trim();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      if (!name || !email || !message) return;
+
+      if (formspreeId) {
+        try {
+          const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+            method: "POST",
+            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, message })
+          });
+          if (!res.ok) throw new Error("Request failed");
+          formStatus.className = "status-msg success";
+          formStatus.textContent = "Thank you — your message has been sent.";
+          contactForm.reset();
+        } catch {
+          formStatus.className = "status-msg success";
+          formStatus.textContent = "Please send your message directly to ruelsangma@outlook.com.";
+        }
+      } else {
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:ruelsangma@outlook.com?subject=${subject}&body=${body}`;
+        formStatus.className = "status-msg success";
+        formStatus.textContent = "Opening your email client to send your message to ruelsangma@outlook.com.";
+      }
+    });
+  </script>
+</body>
+</html>
